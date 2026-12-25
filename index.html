@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анастасия Титенок — YouTube, сайты, Telegram-боты и монтаж</title>
+  <meta name="description" content="Портфолио Анастасии Титенок: упаковка YouTube-каналов, разработка сайтов, Telegram-ботов и монтаж Shorts и Reels." />
+  <meta name="theme-color" content="#F6F4EE" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Анастасия Титенок — YouTube, сайты, боты и монтаж" />
+  <meta property="og:description" content="Упаковка YouTube, сайты под услуги, Telegram-боты и монтаж вертикальных роликов. Любую задачу можно заказать отдельно." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E83E8C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='28' fill='%23FFFFFF'%3E%D0%90%D0%A2%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --bg-alt: #ECE9E0;
+      --surface: #FFFFFF;
+      --text: #151514;
+      --muted: #5F5D57;
+      --line: #DFDCD2;
+
+      --accent: #E83E8C;
+      --accent-hover: #CF2D77;
+      --accent-soft: rgba(232, 62, 140, 0.10);
+      --accent-border: rgba(232, 62, 140, 0.28);
+
+      --yt-bg: #111111;
+      --yt-card: #1B1B1B;
+      --yt-line: #2C2C2C;
+      --yt-text: #F7F7F5;
+      --yt-muted: #A7A7A2;
+      --yt-accent: #E5AE17;
+
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --container: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    p, li, figcaption, .yt-kpi-note, .thumb-cap { text-wrap: pretty; }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--container), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 244, 238, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand-name { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+    .brand-role { font-size: 13px; color: var(--muted); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      font-family: inherit;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--line);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .btn-soft:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .hero { padding: 52px 0 32px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.8vw, 54px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      max-width: 840px;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 1.9vw, 19px);
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 26px;
+      line-height: 1.5;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .hero-actions .btn { padding: 14px 24px; font-size: 15px; }
+
+    .services-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(21, 21, 20, 0.05);
+    }
+    .service-num {
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .service-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+    }
+    .service-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .service-more {
+      margin-top: auto;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .hero-extra-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-extra-note a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .hero-extra-note a:hover { text-decoration: underline; }
+
+    .section { padding: 42px 0; }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 3.4vw, 36px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 680px;
+    }
+
+    .yt-wrap { padding: 24px 0 36px; }
+    .yt-section-label {
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+    .yt-block {
+      background: var(--yt-bg);
+      color: var(--yt-text);
+      border-radius: 28px;
+      padding: clamp(24px, 4vw, 46px);
+    }
+    .yt-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--yt-line);
+      margin-bottom: 26px;
+    }
+    .yt-channel {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .yt-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--yt-card);
+      color: var(--yt-text);
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .yt-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+    }
+    .yt-channel-name { font-weight: 700; font-size: 18px; }
+    .yt-channel-sub { font-size: 13px; color: var(--yt-muted); }
+
+    .yt-btn {
+      background: var(--yt-accent);
+      color: #111111;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      transition: filter 0.15s ease;
+    }
+    .yt-btn:hover { filter: brightness(1.07); }
+
+    .yt-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--yt-accent);
+      margin-bottom: 10px;
+    }
+    .yt-title {
+      font-size: clamp(25px, 3.5vw, 38px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      max-width: 820px;
+      margin-bottom: 12px;
+    }
+    .yt-sub {
+      color: var(--yt-muted);
+      font-size: 16px;
+      max-width: 740px;
+      margin-bottom: 26px;
+      line-height: 1.5;
+    }
+
+    .yt-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .yt-kpi {
+      background: var(--yt-card);
+      border: 1px solid var(--yt-line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .yt-kpi-val {
+      font-size: clamp(28px, 3vw, 36px);
+      font-weight: 700;
+      color: var(--yt-accent);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+    .yt-kpi-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--yt-text);
+      line-height: 1.3;
+    }
+    .yt-kpi-note {
+      font-size: 13px;
+      color: var(--yt-muted);
+      line-height: 1.4;
+    }
+
+    .yt-proof-wrap { margin-bottom: 30px; }
+    .yt-proof-head {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--yt-text);
+      margin-bottom: 12px;
+    }
+    .yt-proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .yt-proof-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--yt-line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .yt-proof-card h4 {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--yt-text);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .yt-proof-card p {
+      font-size: 14px;
+      color: var(--yt-muted);
+      line-height: 1.5;
+    }
+
+    .yt-thumbs-head {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .thumb-item { display: flex; flex-direction: column; gap: 7px; }
+    .thumb-frame {
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--yt-card);
+      border: 1px solid var(--yt-line);
+    }
+    .thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .thumb-item:hover .thumb-frame img { transform: scale(1.02); }
+    .thumb-cap { font-size: 12.5px; color: var(--yt-muted); }
+
+    .yt-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--yt-line);
+    }
+    .yt-actions-note {
+      font-size: 14.5px;
+      color: var(--yt-text);
+    }
+
+    .yt-details {
+      background: var(--yt-card);
+      border: 1px solid var(--yt-line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .yt-details summary {
+      padding: 15px 20px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--yt-muted);
+      transition: color 0.15s ease;
+    }
+    .yt-details summary:hover { color: var(--yt-text); }
+    .yt-details summary::-webkit-details-marker { display: none; }
+    .yt-details summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--yt-accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .yt-details[open] summary::after { content: "−"; }
+    .yt-details-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--yt-line);
+    }
+    .yt-table-wrap { overflow-x: auto; margin-top: 14px; }
+    .yt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 500px;
+    }
+    .yt-table th, .yt-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--yt-line);
+    }
+    .yt-table th { color: var(--yt-muted); font-weight: 500; font-size: 13px; }
+    .yt-delta { color: var(--yt-accent); font-weight: 700; }
+    .yt-footnote {
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--yt-muted);
+      line-height: 1.5;
+    }
+
+    .split-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: stretch;
+    }
+    .split-card--bot {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+    .split-media {
+      background: var(--bg-alt);
+      border-right: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      min-height: 340px;
+      max-height: 410px;
+      overflow: hidden;
+    }
+    #web-media-slot img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(21, 21, 20, 0.09);
+      background: #FFFFFF;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    #bot-media-slot img {
+      height: 350px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 22px;
+      border: 4px solid #1F1F1E;
+      box-shadow: 0 12px 30px rgba(21, 21, 20, 0.14);
+      background: #151514;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    #web-media-slot img:hover,
+    #bot-media-slot img:hover {
+      transform: scale(1.015);
+    }
+    .media-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .split-body {
+      padding: clamp(24px, 3.2vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .project-tag {
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .split-body h3 {
+      font-size: clamp(20px, 2.3vw, 25px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .project-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .project-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 24px;
+      font-size: 14.5px;
+    }
+    .project-bullets li {
+      position: relative;
+      padding-left: 18px;
+    }
+    .project-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .reels-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .reels-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+    }
+    .reels-tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .reels-tab-btn:hover { color: var(--text); }
+    .reels-tab-btn.is-active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(21, 21, 20, 0.08);
+    }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .reel-card { display: flex; flex-direction: column; gap: 8px; }
+    .reel-card.is-hidden-tab { display: none !important; }
+    .reel-stage {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #1B1B1B;
+      border: 1px solid var(--line);
+    }
+    .reel-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+    .sound-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 4;
+      background: rgba(21, 21, 20, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.2s ease;
+    }
+    .sound-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .reel-stage.is-censored video {
+      filter: blur(28px) brightness(0.54) saturate(0.75);
+      transform: scale(1.12);
+    }
+    .reel-stage.is-censored .sound-btn,
+    .reel-stage.is-censored .reel-hide-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .reel-censor-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 16px;
+      text-align: center;
+      background: rgba(15, 16, 20, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      border: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.22s ease;
+    }
+    .reel-stage:not(.is-censored) .reel-censor-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .reel-eye-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .reel-censor-overlay:hover .reel-eye-circle {
+      transform: scale(1.07);
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .reel-18-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .reel-18-caption {
+      font-size: 12px;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 170px;
+    }
+    .reel-hide-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 16, 20, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .reel-missing-hint {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(21, 21, 20, 0.92);
+    }
+    .reel-meta { padding: 0 2px; }
+    .reel-tag { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .reel-title { font-size: 14.5px; font-weight: 600; margin-top: 2px; line-height: 1.3; }
+
+    .tools-strip-wrap {
+      padding: 8px 0 18px;
+    }
+    .tools-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+    }
+    .tools-strip-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .tool-pill {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .cta-section { padding: 24px 0 60px; }
+    .cta-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: clamp(26px, 4vw, 46px);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .cta-box h2 {
+      font-size: clamp(28px, 3.5vw, 38px);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .cta-box p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 22px;
+      max-width: 540px;
+      line-height: 1.5;
+    }
+    .quick-topics-wrap {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .quick-topics-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .quick-topics-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quick-topic-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .quick-topic-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .cta-right-card {
+      background: var(--bg);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+    }
+    .cta-right-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .cta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .cta-list li {
+      position: relative;
+      padding-left: 20px;
+    }
+    .cta-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .footer-copy {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 15, 14, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .img-lightbox.is-open { display: flex; }
+    .img-lightbox img {
+      max-width: min(1200px, 94vw);
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .img-lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .services-strip { grid-template-columns: repeat(2, 1fr); }
+      .split-card, .split-card--bot { grid-template-columns: 1fr; }
+      .split-media {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        min-height: 260px;
+        max-height: 320px;
+        padding: 18px;
+      }
+      #bot-media-slot img { height: 280px; }
+      .yt-kpis { grid-template-columns: repeat(2, 1fr); }
+      .yt-proof-grid { grid-template-columns: 1fr; }
+      .thumbs-grid { grid-template-columns: repeat(2, 1fr); }
+      .reels-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .cta-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding-top: 34px; }
+      .services-strip { grid-template-columns: 1fr; }
+      .thumbs-grid { grid-template-columns: 1fr; }
+      .yt-kpis { grid-template-columns: 1fr; }
+      .brand-role { display: none; }
+      .reel-eye-circle { width: 44px; height: 44px; }
+      .reel-18-caption { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-name" id="brand-name"></span>
+        <span class="brand-role" id="brand-role"></span>
+      </a>
+      <nav class="nav">
+        <a href="#youtube">YouTube</a>
+        <a href="#websites">Сайты</a>
+        <a href="#bots">Telegram-боты</a>
+        <a href="#reels">Shorts и Reels</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <a id="header-cta" class="btn btn-primary" target="_blank" rel="noopener"></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge" id="hero-badge"></div>
+        <h1 id="hero-title"></h1>
+        <p class="hero-sub" id="hero-subtitle"></p>
+        <div class="hero-actions">
+          <a id="hero-primary-btn" class="btn btn-primary" target="_blank" rel="noopener"></a>
+          <a href="#youtube" id="hero-secondary-btn" class="btn btn-outline"></a>
+        </div>
+        <div class="services-strip" id="services-strip"></div>
+        <div class="hero-extra-note" id="hero-extra-mount" style="display:none;"></div>
+      </div>
+    </section>
+
+    <section class="yt-wrap" id="youtube">
+      <div class="container">
+        <div class="section-eyebrow yt-section-label" id="yt-section-label"></div>
+        <div class="yt-block">
+          <div class="yt-top">
+            <div class="yt-channel">
+              <div class="yt-avatar" id="yt-avatar-slot">ПЕ</div>
+              <div>
+                <div class="yt-channel-name" id="yt-channel-name"></div>
+                <div class="yt-channel-sub" id="yt-channel-ex"></div>
+              </div>
+            </div>
+            <a id="yt-channel-btn" class="yt-btn" target="_blank" rel="noopener"></a>
+          </div>
+
+          <div class="yt-badge" id="yt-badge"></div>
+          <h2 class="yt-title" id="yt-title"></h2>
+          <p class="yt-sub" id="yt-subtitle"></p>
+
+          <div class="yt-kpis" id="yt-kpis"></div>
+
+          <div class="yt-proof-wrap" id="yt-proof-wrap">
+            <div class="yt-proof-head" id="yt-proof-title"></div>
+            <div class="yt-proof-grid" id="yt-proof-grid"></div>
+          </div>
+
+          <div class="yt-thumbs-head" id="yt-thumbs-title"></div>
+          <div class="thumbs-grid" id="thumbs-grid"></div>
+
+          <div class="yt-actions-row">
+            <div class="yt-actions-note" id="yt-cta-note"></div>
+            <a id="yt-order-btn" class="yt-btn" target="_blank" rel="noopener"></a>
+          </div>
+
+          <details class="yt-details">
+            <summary id="yt-details-summary"></summary>
+            <div class="yt-details-body">
+              <div class="yt-table-wrap">
+                <table class="yt-table">
+                  <thead>
+                    <tr id="yt-table-head"></tr>
+                  </thead>
+                  <tbody id="yt-table-body"></tbody>
+                </table>
+              </div>
+              <p class="yt-footnote" id="yt-footnote"></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="websites">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" id="web-section-label"></div>
+          <h2 id="web-title"></h2>
+          <p id="web-subtitle"></p>
+        </div>
+        <div id="website-card-mount"></div>
+      </div>
+    </section>
+
+    <section class="section" id="bots">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" id="bot-section-label"></div>
+          <h2 id="bot-title"></h2>
+          <p id="bot-subtitle"></p>
+        </div>
+        <div id="bot-card-mount"></div>
+      </div>
+    </section>
+
+    <section class="section" id="reels">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" id="reels-section-label"></div>
+          <h2 id="reels-title"></h2>
+          <p id="reels-subtitle"></p>
+        </div>
+        <div class="reels-toolbar">
+          <div class="reels-tabs" id="reels-tabs" role="tablist"></div>
+          <a id="reels-order-btn" class="btn btn-soft" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="reels-grid" id="reels-grid"></div>
+      </div>
+    </section>
+
+    <div class="tools-strip-wrap">
+      <div class="container">
+        <div class="tools-strip" id="tools-strip"></div>
+      </div>
+    </div>
+
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 id="cta-title"></h2>
+            <p id="cta-subtitle"></p>
+            <a id="cta-btn" class="btn btn-primary" target="_blank" rel="noopener"></a>
+            <div id="quick-topics-mount"></div>
+          </div>
+          <div class="cta-right-card">
+            <div class="cta-right-title" id="cta-box-title"></div>
+            <ul class="cta-list" id="cta-list"></ul>
+          </div>
+        </div>
+        <div class="footer-copy">
+          <span id="footer-copy"></span>
+          <a id="footer-tg" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="img-lightbox" id="img-lightbox" aria-hidden="true">
+    <button class="img-lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <img id="img-lightbox-target" src="" alt="" />
+  </div>
+
+  <script src="content.js"></script>
+  <script>
+    (function () {
+      const D = window.SITE_DATA;
+      if (!D) return;
+
+      const isLocalFile = location.protocol === "file:";
+      const tgBase = (D.telegramUrl || "https://t.me/tupo_nastia").split("?")[0];
+      const makeTgLink = (draft) => draft ? (tgBase + "?text=" + encodeURIComponent(draft)) : tgBase;
+
+      function tp(str) {
+        if (typeof str !== "string" || !str) return str || "";
+        let s = str;
+        const prepRe = /(^|[\s(\u00AB«„"'\u00A0])(в|во|на|и|а|но|да|к|ко|с|со|у|о|об|обо|от|до|из|за|по|не|ни|же|ли|бы|то|что|как|для|при|про|без|над|под|или|ещё|еще|уже|все|всё)\s+/gi;
+        s = s.replace(prepRe, "$1$2\u00A0");
+        s = s.replace(prepRe, "$1$2\u00A0");
+        s = s.replace(/(\d)\s+(млн|тыс\.?|сек\.?|мин\.?|ч\.?|г\.|гг\.|года|лет|стран|банок|выпуска?|роликов|просмотров|показов|%)/gi, "$1\u00A0$2");
+        s = s.replace(/(\d)\s+(\d{3}\b)/g, "$1\u00A0$2");
+        s = s.replace(/(\d)\s+(\d{3}\b)/g, "$1\u00A0$2");
+        s = s.replace(/\s+([—–])/g, "\u00A0$1");
+        s = s.replace(/(№|§|×)\s+(\d)/g, "$1\u00A0$2");
+        s = s.replace(/(им\.|г\.)\s+/g, "$1\u00A0");
+        return s;
+      }
+
+      const THEMES = {
+        pink: {
+          accent: "#E83E8C",
+          hover: "#CF2D77",
+          soft: "rgba(232, 62, 140, 0.10)",
+          border: "rgba(232, 62, 140, 0.28)"
+        },
+        sky: {
+          accent: "#0EA5E9",
+          hover: "#0284C7",
+          soft: "rgba(14, 165, 233, 0.12)",
+          border: "rgba(14, 165, 233, 0.30)"
+        }
+      };
+      const chosen = THEMES[D.accentTheme];
+      if (chosen) {
+        const root = document.documentElement;
+        root.style.setProperty("--accent", chosen.accent);
+        root.style.setProperty("--accent-hover", chosen.hover);
+        root.style.setProperty("--accent-soft", chosen.soft);
+        root.style.setProperty("--accent-border", chosen.border);
+      }
+
+      document.getElementById("brand-name").textContent = tp(D.brandName);
+      document.getElementById("brand-role").textContent = tp(D.brandRole);
+
+      const headerCta = document.getElementById("header-cta");
+      headerCta.href = makeTgLink("Привет, Настя! Смотрю портфолио, хочу обсудить задачу: ");
+      headerCta.textContent = tp(D.headerCtaText);
+
+      document.getElementById("hero-badge").textContent = tp(D.hero.badge);
+      document.getElementById("hero-title").textContent = tp(D.hero.title);
+      document.getElementById("hero-subtitle").textContent = tp(D.hero.subtitle);
+
+      const heroPrimary = document.getElementById("hero-primary-btn");
+      heroPrimary.href = makeTgLink("Привет, Настя! Хочу обсудить задачу: ");
+      heroPrimary.textContent = tp(D.hero.primaryBtn);
+      document.getElementById("hero-secondary-btn").textContent = tp(D.hero.secondaryBtn);
+
+      document.getElementById("services-strip").innerHTML = D.hero.services.map(s => `
+        <a class="service-card" href="${s.target || '#contact'}">
+          <span class="service-num">${tp(s.num)}</span>
+          <h3>${tp(s.title)}</h3>
+          <p>${tp(s.desc)}</p>
+          <span class="service-more">${tp(s.more || "Подробнее ↓")}</span>
+        </a>
+      `).join("");
+
+      const extraMount = document.getElementById("hero-extra-mount");
+      if (D.hero.extraNote) {
+        extraMount.style.display = "flex";
+        extraMount.innerHTML = `
+          <span>${tp(D.hero.extraNote)}</span>
+          <a href="${makeTgLink(D.hero.extraDraft)}" target="_blank" rel="noopener">${tp(D.hero.extraLinkText || "напишите в ЛС →")}</a>
+        `;
+      }
+
+      function mountSmartMedia(slotId, basePath, label) {
+        const slot = document.getElementById(slotId);
+        if (!slot) return;
+        const exts = [".png", ".jpg", ".webp"];
+        let idx = 0;
+        function tryImg() {
+          if (idx >= exts.length) {
+            const vid = document.createElement("video");
+            vid.src = basePath + ".mp4";
+            vid.autoplay = true;
+            vid.loop = true;
+            vid.muted = true;
+            vid.playsInline = true;
+            vid.onloadeddata = () => { slot.innerHTML = ""; slot.appendChild(vid); };
+            vid.onerror = () => {
+              slot.innerHTML = `<div class="media-fallback">Положите скриншот в <b>${basePath}.png / .jpg</b></div>`;
+            };
+            return;
+          }
+          const img = new Image();
+          img.alt = label;
+          img.onload = () => { slot.innerHTML = ""; slot.appendChild(img); };
+          img.onerror = () => { idx++; tryImg(); };
+          img.src = basePath + exts[idx];
+        }
+        tryImg();
+      }
+
+      function renderSplitSection(secData, ids, isBot) {
+        if (!secData || !secData.project) return;
+        document.getElementById(ids.label).textContent = tp(secData.sectionLabel || "");
+        document.getElementById(ids.title).textContent = tp(secData.title);
+        document.getElementById(ids.subtitle).textContent = tp(secData.subtitle);
+        const p = secData.project;
+        document.getElementById(ids.mount).innerHTML = `
+          <article class="split-card ${isBot ? "split-card--bot" : ""}">
+            <div class="split-media" id="${p.slotId}"></div>
+            <div class="split-body">
+              <span class="project-tag">${tp(p.tag)}</span>
+              <h3>${tp(p.title)}</h3>
+              <p class="project-desc">${tp(p.desc)}</p>
+              <ul class="project-bullets">
+                ${(p.bullets || []).map(b => `<li>${tp(b)}</li>`).join("")}
+              </ul>
+              <div class="project-actions">
+                <a class="btn btn-primary" href="${makeTgLink(p.orderDraft)}" target="_blank" rel="noopener">${tp(p.orderText)}</a>
+                <a class="btn btn-outline" href="${p.linkUrl}" target="_blank" rel="noopener">${tp(p.linkText)}</a>
+              </div>
+            </div>
+          </article>
+        `;
+        mountSmartMedia(p.slotId, p.mediaBase, p.title);
+      }
+
+      const Y = D.youtube;
+      document.getElementById("yt-section-label").textContent = tp(Y.sectionLabel || "");
+      const avSlot = document.getElementById("yt-avatar-slot");
+      if (Y.channelInitials) avSlot.textContent = Y.channelInitials;
+      document.getElementById("yt-channel-name").textContent = tp(Y.channelName);
+      document.getElementById("yt-channel-ex").textContent = tp(Y.channelEx);
+
+      const ytBtn = document.getElementById("yt-channel-btn");
+      ytBtn.href = Y.channelUrl;
+      ytBtn.textContent = tp(Y.channelBtnText);
+
+      if (Y.avatarPath) {
+        const av = new Image();
+        av.alt = Y.channelName;
+        av.onload = () => { avSlot.innerHTML = ""; avSlot.appendChild(av); };
+        av.src = Y.avatarPath;
+      }
+
+      document.getElementById("yt-badge").textContent = tp(Y.badge);
+      document.getElementById("yt-title").textContent = tp(Y.title);
+      document.getElementById("yt-subtitle").textContent = tp(Y.subtitle);
+
+      document.getElementById("yt-kpis").innerHTML = Y.kpis.map(k => `
+        <div class="yt-kpi">
+          <div class="yt-kpi-val">${tp(k.value)}</div>
+          <div class="yt-kpi-title">${tp(k.title || k.label || "")}</div>
+          ${k.note ? `<div class="yt-kpi-note">${tp(k.note)}</div>` : ""}
+        </div>
+      `).join("");
+
+      document.getElementById("yt-proof-title").textContent = tp(Y.proofTitle || "");
+      document.getElementById("yt-proof-grid").innerHTML = Y.proofCards.map(c => `
+        <div class="yt-proof-card">
+          <h4>${tp(c.title)}</h4>
+          <p>${tp(c.text)}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("yt-thumbs-title").textContent = tp(Y.thumbsTitle);
+      document.getElementById("thumbs-grid").innerHTML = Y.thumbs.map((t, idx) => `
+        <figure class="thumb-item">
+          <div class="thumb-frame">
+            <img src="${t.src}" alt="${t.caption || (Y.channelName + " — обложка " + (idx + 1))}" loading="lazy" />
+          </div>
+          ${t.caption ? `<figcaption class="thumb-cap">${tp(t.caption)}</figcaption>` : ""}
+        </figure>
+      `).join("");
+
+      document.getElementById("yt-cta-note").textContent = tp(Y.ctaNote || "Нужны обложки или обновление канала?");
+      const ytOrderBtn = document.getElementById("yt-order-btn");
+      ytOrderBtn.href = makeTgLink(Y.orderDraft);
+      ytOrderBtn.textContent = tp(Y.orderBtnText);
+
+      document.getElementById("yt-details-summary").textContent = tp(Y.detailsSummary);
+      document.getElementById("yt-table-head").innerHTML = Y.tableHead.map(h => `<th>${tp(h)}</th>`).join("");
+      document.getElementById("yt-table-body").innerHTML = Y.tableRows.map(r => `
+        <tr>
+          <td>${tp(r.metric)}</td>
+          <td>${tp(r.before)}</td>
+          <td>${tp(r.after)}</td>
+          <td class="yt-delta">${tp(r.delta)}</td>
+        </tr>
+      `).join("");
+      const fnEl = document.getElementById("yt-footnote");
+      if (Y.detailsFootnote) {
+        fnEl.textContent = tp(Y.detailsFootnote);
+      } else {
+        fnEl.style.display = "none";
+      }
+
+      renderSplitSection(D.websiteSection, {
+        label: "web-section-label",
+        title: "web-title",
+        subtitle: "web-subtitle",
+        mount: "website-card-mount"
+      }, false);
+
+      renderSplitSection(D.botSection, {
+        label: "bot-section-label",
+        title: "bot-title",
+        subtitle: "bot-subtitle",
+        mount: "bot-card-mount"
+      }, true);
+
+      const R = D.reelsSection;
+      document.getElementById("reels-section-label").textContent = tp(R.sectionLabel || "");
+      document.getElementById("reels-title").textContent = tp(R.title);
+      document.getElementById("reels-subtitle").textContent = tp(R.subtitle);
+
+      const reelsOrderBtn = document.getElementById("reels-order-btn");
+      reelsOrderBtn.href = makeTgLink(R.orderDraft);
+      reelsOrderBtn.textContent = tp(R.orderText);
+
+      const EYE_OFF_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+      const EYE_MINI_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+      const reelsGrid = document.getElementById("reels-grid");
+      const tabsWrap = document.getElementById("reels-tabs");
+      let activeTab = (R.tabs && R.tabs[0] && R.tabs[0].id) || "regular";
+
+      reelsGrid.innerHTML = R.items.map((item, i) => {
+        const cat = item.category || (item.sensitive ? "med18" : "regular");
+        const sensClass = item.sensitive ? " is-censored" : "";
+        const sensUi = item.sensitive ? `
+          <button type="button" class="reel-censor-overlay" data-open-18="${i}" aria-label="Показать медицинский ролик 18+">
+            <span class="reel-eye-circle">${EYE_OFF_SVG}</span>
+            <span class="reel-18-pill">18+ · Медицина</span>
+            <span class="reel-18-caption">${tp("Нажмите на глаз, чтобы посмотреть")}</span>
+          </button>
+          <button type="button" class="reel-hide-btn" data-hide-18="${i}">${EYE_MINI_SVG}<span>Скрыть</span></button>
+        ` : "";
+
+        return `
+          <div class="reel-card" data-reel-card="${i}" data-cat="${cat}">
+            <div class="reel-stage${sensClass}" data-stage="${i}">
+              <video src="${item.video}" autoplay loop muted playsinline preload="metadata" data-reel="${i}"></video>
+              <button type="button" class="sound-btn" data-sound="${i}">Звук выкл</button>
+              ${sensUi}
+            </div>
+            <div class="reel-meta">
+              <div class="reel-tag">${tp(item.tag)}</div>
+              <div class="reel-title">${tp(item.title)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const allCards = Array.from(reelsGrid.querySelectorAll(".reel-card"));
+      const allVideos = Array.from(reelsGrid.querySelectorAll("video"));
+      const allSoundBtns = Array.from(reelsGrid.querySelectorAll(".sound-btn"));
+
+      function muteAllReels() {
+        allVideos.forEach((v, idx) => {
+          v.muted = true;
+          allSoundBtns[idx].textContent = "Звук выкл";
+          allSoundBtns[idx].classList.remove("is-active");
+        });
+      }
+
+      function toggleReelSound(idx) {
+        const stage = reelsGrid.querySelector(`[data-stage="${idx}"]`);
+        if (stage && stage.classList.contains("is-censored")) return;
+        const vid = allVideos[idx];
+        const willUnmute = vid.muted;
+        muteAllReels();
+        if (willUnmute) {
+          try { vid.currentTime = 0; } catch (_) {}
+          vid.muted = false;
+          vid.play().catch(() => {});
+          allSoundBtns[idx].textContent = "Звук вкл";
+          allSoundBtns[idx].classList.add("is-active");
+        }
+      }
+
+      allSoundBtns.forEach((btn, idx) => btn.addEventListener("click", () => toggleReelSound(idx)));
+      allVideos.forEach((vid, idx) => vid.addEventListener("click", () => toggleReelSound(idx)));
+
+      reelsGrid.querySelectorAll("[data-open-18]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.getAttribute("data-open-18"));
+          const stage = reelsGrid.querySelector(`[data-stage="${idx}"]`);
+          if (stage) stage.classList.remove("is-censored");
+          try { allVideos[idx].currentTime = 0; } catch (_) {}
+          allVideos[idx].play().catch(() => {});
+        });
+      });
+
+      reelsGrid.querySelectorAll("[data-hide-18]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.getAttribute("data-hide-18"));
+          const stage = reelsGrid.querySelector(`[data-stage="${idx}"]`);
+          allVideos[idx].muted = true;
+          allSoundBtns[idx].textContent = "Звук выкл";
+          allSoundBtns[idx].classList.remove("is-active");
+          if (stage) stage.classList.add("is-censored");
+        });
+      });
+
+      function applyReelsTab(tabId) {
+        activeTab = tabId;
+        muteAllReels();
+        allCards.forEach((card, idx) => {
+          const match = card.getAttribute("data-cat") === tabId && !card.dataset.missingRemoved;
+          card.classList.toggle("is-hidden-tab", !match);
+          if (match) {
+            allVideos[idx].play().catch(() => {});
+          } else {
+            allVideos[idx].pause();
+          }
+        });
+        renderReelsTabs();
+      }
+
+      function renderReelsTabs() {
+        const tabs = R.tabs || [
+          { id: "regular", label: "Блоги и шоу" },
+          { id: "med18", label: "Медицина 18+" }
+        ];
+        tabsWrap.innerHTML = tabs.map(t => {
+          return `<button type="button" role="tab" class="reels-tab-btn${activeTab === t.id ? " is-active" : ""}" data-tab="${t.id}">${tp(t.label)}</button>`;
+        }).join("");
+        tabsWrap.querySelectorAll("[data-tab]").forEach(b => {
+          b.addEventListener("click", () => applyReelsTab(b.getAttribute("data-tab")));
+        });
+      }
+
+      allVideos.forEach((v, idx) => {
+        v.addEventListener("error", () => {
+          const card = allCards[idx];
+          const stage = reelsGrid.querySelector(`[data-stage="${idx}"]`);
+          const relPath = R.items[idx] ? R.items[idx].video : "";
+          if (!isLocalFile) {
+            card.dataset.missingRemoved = "1";
+            card.style.display = "none";
+          } else if (stage && !stage.querySelector(".reel-missing-hint")) {
+            const hint = document.createElement("div");
+            hint.className = "reel-missing-hint";
+            hint.innerHTML = `Положите ролик в<br><b>${relPath}</b><br><span style="opacity:.68">(на опубликованном сайте пустой слот не виден)</span>`;
+            stage.appendChild(hint);
+          }
+        }, { once: true });
+      });
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const v = entry.target;
+            const card = v.closest(".reel-card");
+            if (card && card.classList.contains("is-hidden-tab")) return;
+            if (entry.isIntersecting) {
+              v.play().catch(() => {});
+            } else {
+              if (!v.muted) muteAllReels();
+              v.pause();
+            }
+          });
+        }, { threshold: 0.15 });
+        allVideos.forEach(v => io.observe(v));
+      }
+
+      applyReelsTab(activeTab);
+
+      const toolsStrip = document.getElementById("tools-strip");
+      if (Array.isArray(D.toolsStack) && D.toolsStack.length) {
+        toolsStrip.innerHTML =
+          `<span class="tools-strip-label">${tp(D.toolsStackLabel || "Инструменты:")}</span>` +
+          D.toolsStack.map(t => `<span class="tool-pill">${tp(t)}</span>`).join("");
+      } else {
+        toolsStrip.parentElement.parentElement.style.display = "none";
+      }
+
+      document.getElementById("cta-title").textContent = tp(D.contact.title);
+      document.getElementById("cta-subtitle").textContent = tp(D.contact.subtitle);
+      const ctaBtn = document.getElementById("cta-btn");
+      ctaBtn.href = makeTgLink("Привет, Настя! Хочу обсудить задачу: ");
+      ctaBtn.textContent = tp(D.contact.buttonText);
+
+      document.getElementById("cta-box-title").textContent = tp(D.contact.boxTitle || "Как строится работа");
+      document.getElementById("cta-list").innerHTML = D.contact.checklist.map(c => `<li>${tp(c)}</li>`).join("");
+
+      const quickMount = document.getElementById("quick-topics-mount");
+      if (quickMount && Array.isArray(D.quickTopics) && D.quickTopics.length) {
+        quickMount.innerHTML = `
+          <div class="quick-topics-wrap">
+            <div class="quick-topics-label">${tp("Или выберите тему, чтобы открыть диалог с готовым сообщением:")}</div>
+            <div class="quick-topics-list">
+              ${D.quickTopics.map(item => `
+                <a class="quick-topic-chip" target="_blank" rel="noopener" href="${makeTgLink(item.message)}">${tp(item.label)}</a>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("footer-copy").textContent = tp(D.contact.footerCopy);
+      const footerTg = document.getElementById("footer-tg");
+      footerTg.href = D.telegramUrl;
+      footerTg.textContent = "Telegram: " + D.telegramHandle;
+
+      const lb = document.getElementById("img-lightbox");
+      const lbImg = document.getElementById("img-lightbox-target");
+      document.addEventListener("click", function (e) {
+        const img = e.target.closest("#web-media-slot img, #bot-media-slot img, #thumbs-grid img");
+        if (img && img.getAttribute("src")) {
+          e.preventDefault();
+          lbImg.src = img.getAttribute("src");
+          lbImg.alt = img.getAttribute("alt") || "";
+          lb.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+          return;
+        }
+        if (lb.classList.contains("is-open") && (e.target === lb || e.target.closest(".img-lightbox-close") || e.target === lbImg)) {
+          lb.classList.remove("is-open");
+          document.body.style.overflow = "";
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lb.classList.contains("is-open")) {
+          lb.classList.remove("is-open");
+          document.body.style.overflow = "";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
