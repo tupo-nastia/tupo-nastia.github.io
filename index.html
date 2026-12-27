@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-mode="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Анастасия Титенок — YouTube, сайты, Telegram-боты и монтаж</title>
+  <title>Анастасия Титенок · YouTube, сайты, Telegram-боты и монтаж</title>
   <meta name="description" content="Портфолио Анастасии Титенок: упаковка YouTube-каналов, разработка сайтов, Telegram-ботов и монтаж Shorts и Reels." />
   <meta name="theme-color" content="#F6F4EE" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="Анастасия Титенок — YouTube, сайты, боты и монтаж" />
-  <meta property="og:description" content="Упаковка YouTube, сайты под услуги, Telegram-боты и монтаж вертикальных роликов. Любую задачу можно заказать отдельно." />
+  <meta property="og:title" content="Анастасия Титенок · YouTube, сайты, боты и монтаж" />
+  <meta property="og:description" content="Упаковка YouTube, сайты под услуги, Telegram-боты с лид-магнитами и монтаж вертикальных роликов." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E83E8C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='28' fill='%23FFFFFF'%3E%D0%90%D0%A2%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,34 +23,100 @@
       --text: #151514;
       --muted: #5F5D57;
       --line: #DFDCD2;
+      --topbar-bg: rgba(246, 244, 238, 0.82);
 
       --accent: #E83E8C;
       --accent-hover: #CF2D77;
       --accent-soft: rgba(232, 62, 140, 0.10);
       --accent-border: rgba(232, 62, 140, 0.28);
+      --accent-glow: rgba(232, 62, 140, 0.22);
 
-      --yt-bg: #111111;
-      --yt-card: #1B1B1B;
-      --yt-line: #2C2C2C;
+      --yt-bg: #101012;
+      --yt-card: #19191D;
+      --yt-line: #2B2B32;
       --yt-text: #F7F7F5;
       --yt-muted: #A7A7A2;
       --yt-accent: #E5AE17;
 
-      --radius-lg: 24px;
-      --radius-md: 16px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
       --radius-sm: 12px;
       --container: 1160px;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-mode="dark"] {
+      --bg: #0B0B0E;
+      --bg-alt: #131319;
+      --surface: #17171F;
+      --text: #F4F3EF;
+      --muted: #9B99A6;
+      --line: #262633;
+      --topbar-bg: rgba(11, 11, 14, 0.80);
+      --accent-soft: rgba(232, 62, 140, 0.16);
+      --accent-border: rgba(232, 62, 140, 0.42);
+      --accent-glow: rgba(232, 62, 140, 0.30);
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
       font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
     }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .ambient-orb {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(229, 174, 23, 0.08) 42%, transparent 70%);
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate3d(-50%, -50%, 0);
+      opacity: 0.65;
+      will-change: transform;
+    }
+
+    main, header { position: relative; z-index: 1; }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      z-index: 90;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent), #E5AE17);
+      pointer-events: none;
+    }
+
     h1, h2, h3, h4 { text-wrap: balance; }
     p, li, figcaption, .yt-kpi-note, .thumb-cap { text-wrap: pretty; }
     img, video { display: block; max-width: 100%; }
@@ -61,21 +127,22 @@
       margin: 0 auto;
     }
 
+    /* Шапка */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(246, 244, 238, 0.90);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 68px;
+      gap: 14px;
+      min-height: 70px;
     }
     .brand { display: flex; flex-direction: column; gap: 2px; }
     .brand-name { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
@@ -84,14 +151,63 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       font-size: 14px;
       font-weight: 500;
       color: var(--muted);
     }
-    .nav a:hover { color: var(--accent); }
+    .nav a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s var(--spring);
+    }
+    .nav a:hover { color: var(--text); }
+    .nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mode-switch {
+      appearance: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.25s var(--spring);
+    }
+    .mode-switch:hover {
+      border-color: var(--accent);
+      transform: rotate(18deg) scale(1.06);
+    }
+
+    /* Кнопки с магнитной физикой */
     .btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -101,17 +217,21 @@
       font-weight: 600;
       font-size: 14px;
       font-family: inherit;
-      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      transition: transform 0.28s var(--spring), background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
       cursor: pointer;
       border: 1px solid transparent;
       white-space: nowrap;
+      will-change: transform;
     }
-    .btn:active { transform: translateY(1px); }
     .btn-primary {
       background: var(--accent);
       color: #FFFFFF;
+      box-shadow: 0 8px 24px -6px var(--accent-glow);
     }
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 14px 30px -6px var(--accent-glow);
+    }
     .btn-outline {
       background: var(--surface);
       color: var(--text);
@@ -131,12 +251,13 @@
       color: #FFFFFF;
     }
 
-    .hero { padding: 52px 0 32px; }
+    /* Hero + кинетическая типографика */
+    .hero { padding: 56px 0 28px; }
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
+      gap: 9px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
@@ -147,81 +268,139 @@
     }
     .badge::before {
       content: "";
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent);
       flex-shrink: 0;
+      box-shadow: 0 0 0 0 var(--accent);
+      animation: pulseDot 2.2s infinite;
     }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(232, 62, 140, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(232, 62, 140, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(232, 62, 140, 0); }
+    }
+
     .hero h1 {
-      font-size: clamp(32px, 4.8vw, 54px);
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-      max-width: 840px;
-      margin-bottom: 16px;
+      font-size: clamp(33px, 4.9vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.032em;
+      max-width: 860px;
+      margin-bottom: 18px;
     }
+    .k-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(10px);
+      transform: translate3d(0, 22px, 0) rotate(1.5deg);
+      animation: wordRise 0.75s var(--spring) forwards;
+    }
+    @keyframes wordRise {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+    }
+
     .hero-sub {
       font-size: clamp(16px, 1.9vw, 19px);
       color: var(--muted);
-      max-width: 700px;
-      margin-bottom: 26px;
+      max-width: 740px;
+      margin-bottom: 28px;
       line-height: 1.5;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: softUp 0.7s var(--spring) 0.28s forwards;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 36px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: softUp 0.7s var(--spring) 0.38s forwards;
     }
-    .hero-actions .btn { padding: 14px 24px; font-size: 15px; }
+    @keyframes softUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-actions .btn { padding: 14px 26px; font-size: 15px; }
 
+    /* Карточки услуг с 3D-tilt */
     .services-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
     }
     .service-card {
+      position: relative;
+      overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      transform-style: preserve-3d;
+      transition: border-color 0.25s ease, transform 0.35s var(--spring), box-shadow 0.3s ease;
+    }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
     }
     .service-card:hover {
       border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(21, 21, 20, 0.05);
+      box-shadow: 0 18px 36px -14px rgba(21, 21, 20, 0.14);
     }
+    .service-card:hover::before { opacity: 1; }
     .service-num {
       align-self: flex-start;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       background: var(--bg);
       border: 1px solid var(--line);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .service-card:hover .service-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
     }
     .service-card h3 {
       font-size: 18px;
       margin-bottom: 6px;
       letter-spacing: -0.015em;
+      position: relative;
     }
     .service-card p {
       font-size: 14px;
       color: var(--muted);
       line-height: 1.45;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      position: relative;
     }
     .service-more {
       margin-top: auto;
       font-size: 13px;
       font-weight: 600;
       color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.25s var(--spring);
     }
+    .service-card:hover .service-more { transform: translateX(4px); }
 
     .hero-extra-note {
       margin-top: 14px;
@@ -236,18 +415,63 @@
       align-items: center;
       gap: 6px;
     }
-    .hero-extra-note a {
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .hero-extra-note a { color: var(--accent); font-weight: 600; }
     .hero-extra-note a:hover { text-decoration: underline; }
 
-    .section { padding: 42px 0; }
+    /* Кинетическая бегущая лента */
+    .kinetic-ribbon-wrap {
+      margin: 22px 0 8px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-alt);
+      overflow: hidden;
+      user-select: none;
+    }
+    .kinetic-ribbon-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      will-change: transform;
+      transition: font-style 0.2s ease;
+    }
+    .kinetic-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .kinetic-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* Плавное появление секций */
+    .reveal-up {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0) scale(0.985);
+      transition: opacity 0.7s var(--spring), transform 0.7s var(--spring);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .section { padding: 44px 0; }
     .section-eyebrow {
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--accent);
       margin-bottom: 6px;
     }
@@ -258,26 +482,38 @@
       margin-bottom: 24px;
     }
     .section-head h2 {
-      font-size: clamp(26px, 3.4vw, 36px);
-      line-height: 1.12;
+      font-size: clamp(26px, 3.4vw, 38px);
+      line-height: 1.1;
       letter-spacing: -0.025em;
     }
     .section-head p {
       color: var(--muted);
       font-size: 16px;
-      max-width: 680px;
+      max-width: 720px;
     }
 
-    .yt-wrap { padding: 24px 0 36px; }
-    .yt-section-label {
-      margin-bottom: 12px;
-      padding-left: 4px;
-    }
+    /* Блок YouTube */
+    .yt-wrap { padding: 26px 0 38px; }
+    .yt-section-label { margin-bottom: 12px; padding-left: 4px; }
     .yt-block {
+      position: relative;
       background: var(--yt-bg);
       color: var(--yt-text);
-      border-radius: 28px;
+      border: 1px solid var(--yt-line);
+      border-radius: 30px;
       padding: clamp(24px, 4vw, 46px);
+      overflow: hidden;
+    }
+    .yt-block::before {
+      content: "";
+      position: absolute;
+      top: -160px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 174, 23, 0.14), transparent 68%);
+      pointer-events: none;
     }
     .yt-top {
       display: flex;
@@ -288,12 +524,9 @@
       padding-bottom: 22px;
       border-bottom: 1px solid var(--yt-line);
       margin-bottom: 26px;
+      position: relative;
     }
-    .yt-channel {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .yt-channel { display: flex; align-items: center; gap: 14px; }
     .yt-avatar {
       width: 58px;
       height: 58px;
@@ -307,26 +540,33 @@
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.10);
     }
     .yt-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
     .yt-channel-name { font-weight: 700; font-size: 18px; }
     .yt-channel-sub { font-size: 13px; color: var(--yt-muted); }
 
     .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--yt-accent);
       color: #111111;
       font-weight: 700;
-      padding: 11px 18px;
+      padding: 11px 19px;
       border-radius: 999px;
       font-size: 14px;
-      transition: filter 0.15s ease;
+      transition: transform 0.25s var(--spring), filter 0.15s ease, box-shadow 0.2s ease;
     }
-    .yt-btn:hover { filter: brightness(1.07); }
+    .yt-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 10px 24px -6px rgba(229, 174, 23, 0.45);
+    }
 
     .yt-badge {
       display: inline-block;
@@ -359,6 +599,8 @@
       margin-bottom: 26px;
     }
     .yt-kpi {
+      position: relative;
+      overflow: hidden;
       background: var(--yt-card);
       border: 1px solid var(--yt-line);
       border-radius: var(--radius-md);
@@ -366,6 +608,11 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      transition: border-color 0.25s ease, transform 0.25s var(--spring);
+    }
+    .yt-kpi:hover {
+      border-color: rgba(229, 174, 23, 0.55);
+      transform: translateY(-3px);
     }
     .yt-kpi-val {
       font-size: clamp(28px, 3vw, 36px);
@@ -374,6 +621,7 @@
       letter-spacing: -0.02em;
       line-height: 1.05;
       margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
     }
     .yt-kpi-title {
       font-size: 14.5px;
@@ -404,6 +652,11 @@
       border: 1px solid var(--yt-line);
       border-radius: var(--radius-md);
       padding: 20px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .yt-proof-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #3E3E48;
     }
     .yt-proof-card h4 {
       font-size: 15.5px;
@@ -429,22 +682,45 @@
       gap: 16px;
       margin-bottom: 24px;
     }
-    .thumb-item { display: flex; flex-direction: column; gap: 7px; }
+    .thumb-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: transform 0.3s var(--spring);
+    }
     .thumb-frame {
+      position: relative;
       aspect-ratio: 16 / 9;
       border-radius: var(--radius-sm);
       overflow: hidden;
       background: var(--yt-card);
       border: 1px solid var(--yt-line);
+      transition: border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+    .thumb-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.16) 50%, transparent 65%);
+      transform: translateX(-120%);
+      transition: transform 0.65s var(--spring);
+      pointer-events: none;
+    }
+    .thumb-item:hover .thumb-frame {
+      border-color: rgba(229, 174, 23, 0.65);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+    .thumb-item:hover .thumb-frame::after {
+      transform: translateX(120%);
     }
     .thumb-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       cursor: zoom-in;
-      transition: transform 0.25s ease;
+      transition: transform 0.45s var(--spring);
     }
-    .thumb-item:hover .thumb-frame img { transform: scale(1.02); }
+    .thumb-item:hover .thumb-frame img { transform: scale(1.045); }
     .thumb-cap { font-size: 12.5px; color: var(--yt-muted); }
 
     .yt-actions-row {
@@ -459,10 +735,7 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--yt-line);
     }
-    .yt-actions-note {
-      font-size: 14.5px;
-      color: var(--yt-text);
-    }
+    .yt-actions-note { font-size: 14.5px; color: var(--yt-text); }
 
     .yt-details {
       background: var(--yt-card);
@@ -518,7 +791,9 @@
       line-height: 1.5;
     }
 
+    /* Сплит-карточки кейсов (Сайты / Боты) */
     .split-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
@@ -526,11 +801,15 @@
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       align-items: stretch;
+      transition: border-color 0.3s ease, box-shadow 0.35s ease;
     }
-    .split-card--bot {
-      grid-template-columns: 0.85fr 1.15fr;
+    .split-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 22px 48px -18px rgba(21, 21, 20, 0.14);
     }
+    .split-card--bot { grid-template-columns: 0.85fr 1.15fr; }
     .split-media {
+      position: relative;
       background: var(--bg-alt);
       border-right: 1px solid var(--line);
       display: flex;
@@ -548,10 +827,10 @@
       max-height: 360px;
       object-fit: contain;
       border-radius: 12px;
-      box-shadow: 0 10px 28px rgba(21, 21, 20, 0.09);
+      box-shadow: 0 12px 32px rgba(21, 21, 20, 0.12);
       background: #FFFFFF;
       cursor: zoom-in;
-      transition: transform 0.2s ease;
+      transition: transform 0.45s var(--spring);
     }
     #bot-media-slot img {
       height: 350px;
@@ -560,14 +839,14 @@
       object-fit: contain;
       border-radius: 22px;
       border: 4px solid #1F1F1E;
-      box-shadow: 0 12px 30px rgba(21, 21, 20, 0.14);
+      box-shadow: 0 14px 34px rgba(21, 21, 20, 0.18);
       background: #151514;
       cursor: zoom-in;
-      transition: transform 0.2s ease;
+      transition: transform 0.45s var(--spring);
     }
-    #web-media-slot img:hover,
-    #bot-media-slot img:hover {
-      transform: scale(1.015);
+    .split-card:hover #web-media-slot img,
+    .split-card:hover #bot-media-slot img {
+      transform: scale(1.035) translateY(-3px);
     }
     .media-fallback {
       width: 100%;
@@ -592,6 +871,7 @@
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       padding: 5px 11px;
       border-radius: 999px;
       margin-bottom: 14px;
@@ -616,10 +896,7 @@
       margin-bottom: 24px;
       font-size: 14.5px;
     }
-    .project-bullets li {
-      position: relative;
-      padding-left: 18px;
-    }
+    .project-bullets li { position: relative; padding-left: 18px; }
     .project-bullets li::before {
       content: "";
       position: absolute;
@@ -637,6 +914,7 @@
       margin-top: auto;
     }
 
+    /* Reels & Shorts */
     .reels-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -665,13 +943,13 @@
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--spring);
     }
     .reels-tab-btn:hover { color: var(--text); }
     .reels-tab-btn.is-active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: 0 2px 8px rgba(21, 21, 20, 0.08);
+      box-shadow: 0 2px 10px rgba(21, 21, 20, 0.10);
     }
 
     .reels-grid {
@@ -679,7 +957,13 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
     }
-    .reel-card { display: flex; flex-direction: column; gap: 8px; }
+    .reel-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.3s var(--spring);
+    }
+    .reel-card:hover { transform: translateY(-4px); }
     .reel-card.is-hidden-tab { display: none !important; }
     .reel-stage {
       position: relative;
@@ -688,13 +972,22 @@
       overflow: hidden;
       background: #1B1B1B;
       border: 1px solid var(--line);
+      transition: border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+    .reel-card:hover .reel-stage {
+      border-color: var(--accent);
+      box-shadow: 0 18px 34px -14px var(--accent-glow);
+    }
+    .reel-stage.is-playing-sound {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), 0 18px 36px -12px var(--accent-glow);
     }
     .reel-stage video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       cursor: pointer;
-      transition: filter 0.3s ease, transform 0.3s ease;
+      transition: filter 0.35s ease, transform 0.35s var(--spring);
     }
     .sound-btn {
       position: absolute;
@@ -712,8 +1005,9 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, opacity 0.2s ease;
+      transition: background 0.15s ease, opacity 0.2s ease, transform 0.2s var(--spring);
     }
+    .sound-btn:hover { transform: scale(1.05); }
     .sound-btn.is-active {
       background: var(--accent);
       border-color: var(--accent);
@@ -748,7 +1042,7 @@
       height: 100%;
       cursor: pointer;
       font-family: inherit;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.25s ease;
     }
     .reel-stage:not(.is-censored) .reel-censor-overlay {
       opacity: 0;
@@ -763,11 +1057,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.18s ease, background 0.18s ease;
+      transition: transform 0.25s var(--spring), background 0.18s ease;
     }
     .reel-censor-overlay:hover .reel-eye-circle {
-      transform: scale(1.07);
-      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.26);
     }
     .reel-18-pill {
       font-size: 11px;
@@ -823,57 +1117,156 @@
     .reel-tag { font-size: 12px; color: var(--muted); font-weight: 500; }
     .reel-title { font-size: 14.5px; font-weight: 600; margin-top: 2px; line-height: 1.3; }
 
-    .tools-strip-wrap {
-      padding: 8px 0 18px;
-    }
-    .tools-strip {
+    /* Стек инструментов и ИИ ровными сбалансированными рядами */
+    .tools-strip-wrap { padding: 12px 0 18px; }
+    .stack-panel {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 16px 20px;
+      flex-direction: column;
+      gap: 18px;
+      padding: 22px 24px;
       border-radius: var(--radius-md);
       background: var(--bg-alt);
       border: 1px solid var(--line);
     }
+    .stack-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stack-group + .stack-group {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
     .tools-strip-label {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      margin-right: 4px;
+    }
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
     }
     .tool-pill {
-      font-size: 12.5px;
-      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 40px;
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--text);
       background: var(--surface);
       border: 1px solid var(--line);
-      padding: 5px 11px;
-      border-radius: 999px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      transition: transform 0.2s var(--spring), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tool-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px -10px var(--accent-glow);
+    }
+    .tool-pill--ai {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .tool-pill--ai:hover {
+      background: var(--accent);
+      color: #FFFFFF;
     }
 
-    .cta-section { padding: 24px 0 60px; }
-    .cta-box {
+    /* Стоп-лист ниш */
+    .stoplist-wrap { padding: 6px 0 18px; }
+    .stoplist-card {
+      padding: 22px 24px;
+      border-radius: var(--radius-md);
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: clamp(26px, 4vw, 46px);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .stoplist-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stoplist-card h3 {
+      font-size: 19px;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+    .stoplist-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .stoplist-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stop-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--line);
+    }
+
+    /* Финальный CTA */
+    .cta-section { padding: 20px 0 88px; }
+    .cta-box {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: clamp(26px, 4vw, 48px);
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 28px;
       align-items: center;
     }
+    .cta-box::before {
+      content: "";
+      position: absolute;
+      left: -100px;
+      bottom: -140px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+      pointer-events: none;
+    }
     .cta-box h2 {
       font-size: clamp(28px, 3.5vw, 38px);
       letter-spacing: -0.025em;
       margin-bottom: 10px;
+      position: relative;
     }
     .cta-box p {
       color: var(--muted);
       font-size: 16px;
       margin-bottom: 22px;
-      max-width: 540px;
+      max-width: 560px;
       line-height: 1.5;
+      position: relative;
     }
     .quick-topics-wrap {
       margin-top: 20px;
@@ -881,16 +1274,10 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 8px;
+      position: relative;
     }
-    .quick-topics-label {
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .quick-topics-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .quick-topics-label { font-size: 13px; color: var(--muted); }
+    .quick-topics-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .quick-topic-chip {
       display: inline-flex;
       align-items: center;
@@ -902,14 +1289,15 @@
       color: var(--text);
       background: var(--bg);
       border: 1px solid var(--line);
-      transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--spring);
     }
     .quick-topic-chip:hover {
       border-color: var(--accent);
       color: var(--accent);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
     .cta-right-card {
+      position: relative;
       background: var(--bg);
       padding: 24px;
       border-radius: var(--radius-md);
@@ -928,10 +1316,7 @@
       font-size: 14px;
       color: var(--muted);
     }
-    .cta-list li {
-      position: relative;
-      padding-left: 20px;
-    }
+    .cta-list li { position: relative; padding-left: 20px; }
     .cta-list li::before {
       content: "✓";
       position: absolute;
@@ -950,12 +1335,146 @@
       color: var(--muted);
     }
 
+    /* Плавающий док-конструктор заявки */
+    .lead-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      z-index: 80;
+      transform: translate3d(-50%, 130%, 0) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      border-radius: 999px;
+      background: rgba(21, 21, 24, 0.86);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);
+      color: #FFFFFF;
+      transition: transform 0.5s var(--spring), opacity 0.35s ease;
+      max-width: calc(100vw - 24px);
+    }
+    .lead-dock.is-shown {
+      transform: translate3d(-50%, 0, 0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .dock-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dock-online {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 10px #34D399;
+      flex-shrink: 0;
+    }
+    .dock-chips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dock-chip {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.2s var(--spring), color 0.18s ease;
+    }
+    .dock-chip:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+    .dock-chip.is-picked {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #111111;
+      transform: scale(1.04);
+    }
+    .dock-send {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.25s var(--spring);
+    }
+    .dock-send:hover {
+      background: var(--accent-hover);
+      transform: scale(1.03);
+    }
+    .dock-close {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.45);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .dock-close:hover { color: #FFFFFF; background: rgba(255,255,255,0.1); }
+
+    /* Умный контекстный курсор-таблетка */
+    .cursor-pill {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 9995;
+      pointer-events: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0.6);
+      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+    }
+    .cursor-pill.is-active { opacity: 1; }
+    .cursor-pill.is-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Лайтбокс */
     .img-lightbox {
       position: fixed;
       inset: 0;
       z-index: 9999;
       background: rgba(15, 15, 14, 0.88);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -987,6 +1506,10 @@
       cursor: pointer;
     }
 
+    @media (hover: none), (pointer: coarse) {
+      .cursor-pill, .ambient-orb { display: none !important; }
+    }
+
     @media (max-width: 980px) {
       .nav { display: none; }
       .services-strip { grid-template-columns: repeat(2, 1fr); }
@@ -1003,9 +1526,14 @@
       .yt-proof-grid { grid-template-columns: 1fr; }
       .thumbs-grid { grid-template-columns: repeat(2, 1fr); }
       .reels-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stoplist-card { grid-template-columns: 1fr; }
+      .stoplist-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .cta-box { grid-template-columns: 1fr; }
+      .dock-label { display: none; }
     }
-    @media (max-width: 560px) {
+
+    @media (max-width: 640px) {
       .hero { padding-top: 34px; }
       .services-strip { grid-template-columns: 1fr; }
       .thumbs-grid { grid-template-columns: 1fr; }
@@ -1013,10 +1541,36 @@
       .brand-role { display: none; }
       .reel-eye-circle { width: 44px; height: 44px; }
       .reel-18-caption { font-size: 11px; }
+      .stoplist-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lead-dock {
+        border-radius: 20px;
+        padding: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: calc(100vw - 24px);
+        bottom: 12px;
+      }
+      .dock-chips {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .dock-send { flex: 1; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <div class="ambient-orb" id="ambient-orb" aria-hidden="true"></div>
+  <div class="cursor-pill" id="cursor-pill" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="container topbar-inner">
@@ -1031,7 +1585,10 @@
         <a href="#reels">Shorts и Reels</a>
         <a href="#contact">Контакты</a>
       </nav>
-      <a id="header-cta" class="btn btn-primary" target="_blank" rel="noopener"></a>
+      <div class="topbar-actions">
+        <button type="button" class="mode-switch" id="mode-switch" title="Переключить атмосферу Свет / Ночь" aria-label="Переключить тему">◐</button>
+        <a id="header-cta" class="btn btn-primary" data-magnetic data-cursor="В TELEGRAM ↗" data-cursor-accent="1" target="_blank" rel="noopener"></a>
+      </div>
     </div>
   </header>
 
@@ -1042,15 +1599,19 @@
         <h1 id="hero-title"></h1>
         <p class="hero-sub" id="hero-subtitle"></p>
         <div class="hero-actions">
-          <a id="hero-primary-btn" class="btn btn-primary" target="_blank" rel="noopener"></a>
-          <a href="#youtube" id="hero-secondary-btn" class="btn btn-outline"></a>
+          <a id="hero-primary-btn" class="btn btn-primary" data-magnetic data-cursor="ОБСУДИТЬ ↗" data-cursor-accent="1" target="_blank" rel="noopener"></a>
+          <a href="#youtube" id="hero-secondary-btn" class="btn btn-outline" data-magnetic data-cursor="СМОТРЕТЬ КЕЙСЫ ↓"></a>
         </div>
         <div class="services-strip" id="services-strip"></div>
         <div class="hero-extra-note" id="hero-extra-mount" style="display:none;"></div>
       </div>
     </section>
 
-    <section class="yt-wrap" id="youtube">
+    <div class="kinetic-ribbon-wrap" aria-hidden="true">
+      <div class="kinetic-ribbon-track" id="kinetic-track"></div>
+    </div>
+
+    <section class="yt-wrap reveal-up" id="youtube">
       <div class="container">
         <div class="section-eyebrow yt-section-label" id="yt-section-label"></div>
         <div class="yt-block">
@@ -1062,7 +1623,7 @@
                 <div class="yt-channel-sub" id="yt-channel-ex"></div>
               </div>
             </div>
-            <a id="yt-channel-btn" class="yt-btn" target="_blank" rel="noopener"></a>
+            <a id="yt-channel-btn" class="yt-btn" data-magnetic data-cursor="ОТКРЫТЬ КАНАЛ ↗" target="_blank" rel="noopener"></a>
           </div>
 
           <div class="yt-badge" id="yt-badge"></div>
@@ -1081,7 +1642,7 @@
 
           <div class="yt-actions-row">
             <div class="yt-actions-note" id="yt-cta-note"></div>
-            <a id="yt-order-btn" class="yt-btn" target="_blank" rel="noopener"></a>
+            <a id="yt-order-btn" class="yt-btn" data-magnetic data-cursor="ХОЧУ УПАКОВКУ ↗" target="_blank" rel="noopener"></a>
           </div>
 
           <details class="yt-details">
@@ -1102,7 +1663,7 @@
       </div>
     </section>
 
-    <section class="section" id="websites">
+    <section class="section reveal-up" id="websites">
       <div class="container">
         <div class="section-head">
           <div class="section-eyebrow" id="web-section-label"></div>
@@ -1113,7 +1674,7 @@
       </div>
     </section>
 
-    <section class="section" id="bots">
+    <section class="section reveal-up" id="bots">
       <div class="container">
         <div class="section-head">
           <div class="section-eyebrow" id="bot-section-label"></div>
@@ -1124,7 +1685,7 @@
       </div>
     </section>
 
-    <section class="section" id="reels">
+    <section class="section reveal-up" id="reels">
       <div class="container">
         <div class="section-head">
           <div class="section-eyebrow" id="reels-section-label"></div>
@@ -1133,25 +1694,31 @@
         </div>
         <div class="reels-toolbar">
           <div class="reels-tabs" id="reels-tabs" role="tablist"></div>
-          <a id="reels-order-btn" class="btn btn-soft" target="_blank" rel="noopener"></a>
+          <a id="reels-order-btn" class="btn btn-soft" data-magnetic data-cursor="ЗАКАЗАТЬ МОНТАЖ ↗" data-cursor-accent="1" target="_blank" rel="noopener"></a>
         </div>
         <div class="reels-grid" id="reels-grid"></div>
       </div>
     </section>
 
-    <div class="tools-strip-wrap">
+    <div class="tools-strip-wrap reveal-up">
       <div class="container">
-        <div class="tools-strip" id="tools-strip"></div>
+        <div class="stack-panel" id="tools-strip"></div>
       </div>
     </div>
 
-    <section class="cta-section" id="contact">
+    <div class="stoplist-wrap reveal-up" id="stoplist-wrap" style="display:none;">
+      <div class="container">
+        <div class="stoplist-card" id="stoplist-mount"></div>
+      </div>
+    </div>
+
+    <section class="cta-section reveal-up" id="contact">
       <div class="container">
         <div class="cta-box">
           <div>
             <h2 id="cta-title"></h2>
             <p id="cta-subtitle"></p>
-            <a id="cta-btn" class="btn btn-primary" target="_blank" rel="noopener"></a>
+            <a id="cta-btn" class="btn btn-primary" data-magnetic data-cursor="ОТКРЫТЬ ДИАЛОГ ↗" data-cursor-accent="1" target="_blank" rel="noopener"></a>
             <div id="quick-topics-mount"></div>
           </div>
           <div class="cta-right-card">
@@ -1166,6 +1733,19 @@
       </div>
     </section>
   </main>
+
+  <!-- Плавающий конструктор задачи -->
+  <aside class="lead-dock" id="lead-dock" aria-label="Быстрый конструктор заявки">
+    <span class="dock-label"><span class="dock-online"></span>Собрать задачу:</span>
+    <div class="dock-chips" id="dock-chips">
+      <button type="button" class="dock-chip" data-pick="Упаковка YouTube">YouTube</button>
+      <button type="button" class="dock-chip" data-pick="Сайт под услуги">Сайт</button>
+      <button type="button" class="dock-chip" data-pick="Telegram-бот">Бот</button>
+      <button type="button" class="dock-chip" data-pick="Монтаж Reels/Shorts">Reels</button>
+    </div>
+    <a id="dock-send" class="dock-send" target="_blank" rel="noopener">Написать в TG ↗</a>
+    <button type="button" class="dock-close" id="dock-close" aria-label="Скрыть панель">×</button>
+  </aside>
 
   <div class="img-lightbox" id="img-lightbox" aria-hidden="true">
     <button class="img-lightbox-close" type="button" aria-label="Закрыть">×</button>
@@ -1185,13 +1765,16 @@
       function tp(str) {
         if (typeof str !== "string" || !str) return str || "";
         let s = str;
-        const prepRe = /(^|[\s(\u00AB«„"'\u00A0])(в|во|на|и|а|но|да|к|ко|с|со|у|о|об|обо|от|до|из|за|по|не|ни|же|ли|бы|то|что|как|для|при|про|без|над|под|или|ещё|еще|уже|все|всё)\s+/gi;
+        // Автозамена длинных тире, чтобы нигде не всплывали
+        s = s.replace(/\s*—\s*/g, " · ");
+        // Склейка предлогов, союзов и частых связок («больше 5 лет», «ко мне»)
+        const prepRe = /(^|[\s(\u00AB«„"'\u00A0])(в|во|на|и|а|но|да|к|ко|с|со|у|о|об|обо|от|до|из|за|по|не|ни|же|ли|бы|то|что|как|для|при|про|без|над|под|или|ещё|еще|уже|все|всё|больше|более|около|почти)\s+/gi;
         s = s.replace(prepRe, "$1$2\u00A0");
         s = s.replace(prepRe, "$1$2\u00A0");
-        s = s.replace(/(\d)\s+(млн|тыс\.?|сек\.?|мин\.?|ч\.?|г\.|гг\.|года|лет|стран|банок|выпуска?|роликов|просмотров|показов|%)/gi, "$1\u00A0$2");
+        s = s.replace(/(\d)\s+(млн|тыс\.?|сек\.?|мин\.?|ч\.?|г\.|гг\.|года|лет|раза?|стран|банок|выпуска?|роликов|просмотров|показов|%)/gi, "$1\u00A0$2");
         s = s.replace(/(\d)\s+(\d{3}\b)/g, "$1\u00A0$2");
         s = s.replace(/(\d)\s+(\d{3}\b)/g, "$1\u00A0$2");
-        s = s.replace(/\s+([—–])/g, "\u00A0$1");
+        s = s.replace(/\s+(·|–)/g, "\u00A0$1");
         s = s.replace(/(№|§|×)\s+(\d)/g, "$1\u00A0$2");
         s = s.replace(/(им\.|г\.)\s+/g, "$1\u00A0");
         return s;
@@ -1223,21 +1806,30 @@
       document.getElementById("brand-name").textContent = tp(D.brandName);
       document.getElementById("brand-role").textContent = tp(D.brandRole);
 
+      const defaultDraft = "Анастасия, добрый день\u0021 Хочу обсудить задачу (ниша, объём и сроки): ";
+
       const headerCta = document.getElementById("header-cta");
-      headerCta.href = makeTgLink("Привет, Настя! Смотрю портфолио, хочу обсудить задачу: ");
+      headerCta.href = makeTgLink("Анастасия, добрый день\u0021 Смотрю портфолио, хочу обсудить задачу (ниша, объём и сроки): ");
       headerCta.textContent = tp(D.headerCtaText);
 
       document.getElementById("hero-badge").textContent = tp(D.hero.badge);
-      document.getElementById("hero-title").textContent = tp(D.hero.title);
+
+      // Кинетическое раскрытие заголовка по словам (сохраняет неразрывные пробелы \u00A0 внутри связок)
+      const heroTitleEl = document.getElementById("hero-title");
+      const formattedTitle = tp(D.hero.title);
+      heroTitleEl.innerHTML = formattedTitle.split(" ").map((word, i) =>
+        `<span class="k-word" style="animation-delay:${(i * 0.045).toFixed(3)}s">${word}</span>`
+      ).join(" ");
+
       document.getElementById("hero-subtitle").textContent = tp(D.hero.subtitle);
 
       const heroPrimary = document.getElementById("hero-primary-btn");
-      heroPrimary.href = makeTgLink("Привет, Настя! Хочу обсудить задачу: ");
+      heroPrimary.href = makeTgLink(defaultDraft);
       heroPrimary.textContent = tp(D.hero.primaryBtn);
       document.getElementById("hero-secondary-btn").textContent = tp(D.hero.secondaryBtn);
 
       document.getElementById("services-strip").innerHTML = D.hero.services.map(s => `
-        <a class="service-card" href="${s.target || '#contact'}">
+        <a class="service-card" data-tilt data-cursor="СМОТРЕТЬ ↓" href="${s.target || '#contact'}">
           <span class="service-num">${tp(s.num)}</span>
           <h3>${tp(s.title)}</h3>
           <p>${tp(s.desc)}</p>
@@ -1250,9 +1842,22 @@
         extraMount.style.display = "flex";
         extraMount.innerHTML = `
           <span>${tp(D.hero.extraNote)}</span>
-          <a href="${makeTgLink(D.hero.extraDraft)}" target="_blank" rel="noopener">${tp(D.hero.extraLinkText || "напишите в ЛС →")}</a>
+          <a href="${makeTgLink(D.hero.extraDraft)}" target="_blank" rel="noopener">${tp(D.hero.extraLinkText || "напишите в личку →")}</a>
         `;
       }
+
+      // Бегущая кинетическая лента (без фразы про отдельную задачу)
+      const ribbonWords = [
+        "УПАКОВКА YOUTUBE",
+        "ВЫСОКИЙ CTR ОБЛОЖЕК",
+        "САЙТЫ ПОД УСЛУГИ",
+        "TELEGRAM-БОТЫ И ЛИД-МАГНИТЫ",
+        "МОНТАЖ SHORTS И REELS",
+        "ТАРГЕТ ВКОНТАКТЕ"
+      ];
+      const ribbonChunk = ribbonWords.map(w => `<span class="kinetic-item">${w}<span class="kinetic-dot"></span></span>`).join("");
+      const kineticTrack = document.getElementById("kinetic-track");
+      kineticTrack.innerHTML = ribbonChunk + ribbonChunk + ribbonChunk;
 
       function mountSmartMedia(slotId, basePath, label) {
         const slot = document.getElementById(slotId);
@@ -1275,6 +1880,7 @@
           }
           const img = new Image();
           img.alt = label;
+          img.setAttribute("data-cursor", "ЛУПА +");
           img.onload = () => { slot.innerHTML = ""; slot.appendChild(img); };
           img.onerror = () => { idx++; tryImg(); };
           img.src = basePath + exts[idx];
@@ -1290,7 +1896,7 @@
         const p = secData.project;
         document.getElementById(ids.mount).innerHTML = `
           <article class="split-card ${isBot ? "split-card--bot" : ""}">
-            <div class="split-media" id="${p.slotId}"></div>
+            <div class="split-media" id="${p.slotId}" data-cursor="ЛУПА +"></div>
             <div class="split-body">
               <span class="project-tag">${tp(p.tag)}</span>
               <h3>${tp(p.title)}</h3>
@@ -1299,8 +1905,8 @@
                 ${(p.bullets || []).map(b => `<li>${tp(b)}</li>`).join("")}
               </ul>
               <div class="project-actions">
-                <a class="btn btn-primary" href="${makeTgLink(p.orderDraft)}" target="_blank" rel="noopener">${tp(p.orderText)}</a>
-                <a class="btn btn-outline" href="${p.linkUrl}" target="_blank" rel="noopener">${tp(p.linkText)}</a>
+                <a class="btn btn-primary" data-magnetic data-cursor="ОБСУДИТЬ ПРОЕКТ ↗" data-cursor-accent="1" href="${makeTgLink(p.orderDraft)}" target="_blank" rel="noopener">${tp(p.orderText)}</a>
+                <a class="btn btn-outline" data-magnetic data-cursor="ОТКРЫТЬ ЖИВЬЁМ ↗" href="${p.linkUrl}" target="_blank" rel="noopener">${tp(p.linkText)}</a>
               </div>
             </div>
           </article>
@@ -1330,13 +1936,16 @@
       document.getElementById("yt-title").textContent = tp(Y.title);
       document.getElementById("yt-subtitle").textContent = tp(Y.subtitle);
 
-      document.getElementById("yt-kpis").innerHTML = Y.kpis.map(k => `
-        <div class="yt-kpi">
-          <div class="yt-kpi-val">${tp(k.value)}</div>
-          <div class="yt-kpi-title">${tp(k.title || k.label || "")}</div>
-          ${k.note ? `<div class="yt-kpi-note">${tp(k.note)}</div>` : ""}
-        </div>
-      `).join("");
+      document.getElementById("yt-kpis").innerHTML = Y.kpis.map(k => {
+        const val = tp(k.value);
+        return `
+          <div class="yt-kpi">
+            <div class="yt-kpi-val" data-scramble="${val.replace(/"/g, '&quot;')}">${val}</div>
+            <div class="yt-kpi-title">${tp(k.title || k.label || "")}</div>
+            ${k.note ? `<div class="yt-kpi-note">${tp(k.note)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
 
       document.getElementById("yt-proof-title").textContent = tp(Y.proofTitle || "");
       document.getElementById("yt-proof-grid").innerHTML = Y.proofCards.map(c => `
@@ -1348,9 +1957,9 @@
 
       document.getElementById("yt-thumbs-title").textContent = tp(Y.thumbsTitle);
       document.getElementById("thumbs-grid").innerHTML = Y.thumbs.map((t, idx) => `
-        <figure class="thumb-item">
-          <div class="thumb-frame">
-            <img src="${t.src}" alt="${t.caption || (Y.channelName + " — обложка " + (idx + 1))}" loading="lazy" />
+        <figure class="thumb-item" data-tilt>
+          <div class="thumb-frame" data-cursor="ЛУПА +">
+            <img src="${t.src}" alt="${t.caption || (Y.channelName + " · обложка " + (idx + 1))}" loading="lazy" />
           </div>
           ${t.caption ? `<figcaption class="thumb-cap">${tp(t.caption)}</figcaption>` : ""}
         </figure>
@@ -1412,7 +2021,7 @@
         const cat = item.category || (item.sensitive ? "med18" : "regular");
         const sensClass = item.sensitive ? " is-censored" : "";
         const sensUi = item.sensitive ? `
-          <button type="button" class="reel-censor-overlay" data-open-18="${i}" aria-label="Показать медицинский ролик 18+">
+          <button type="button" class="reel-censor-overlay" data-open-18="${i}" data-cursor="СНЯТЬ БЛЮР 18+" data-cursor-accent="1" aria-label="Показать медицинский ролик 18+">
             <span class="reel-eye-circle">${EYE_OFF_SVG}</span>
             <span class="reel-18-pill">18+ · Медицина</span>
             <span class="reel-18-caption">${tp("Нажмите на глаз, чтобы посмотреть")}</span>
@@ -1422,7 +2031,7 @@
 
         return `
           <div class="reel-card" data-reel-card="${i}" data-cat="${cat}">
-            <div class="reel-stage${sensClass}" data-stage="${i}">
+            <div class="reel-stage${sensClass}" data-stage="${i}" data-cursor="ЗВУК С 0:00">
               <video src="${item.video}" autoplay loop muted playsinline preload="metadata" data-reel="${i}"></video>
               <button type="button" class="sound-btn" data-sound="${i}">Звук выкл</button>
               ${sensUi}
@@ -1438,17 +2047,19 @@
       const allCards = Array.from(reelsGrid.querySelectorAll(".reel-card"));
       const allVideos = Array.from(reelsGrid.querySelectorAll("video"));
       const allSoundBtns = Array.from(reelsGrid.querySelectorAll(".sound-btn"));
+      const allStages = Array.from(reelsGrid.querySelectorAll(".reel-stage"));
 
       function muteAllReels() {
         allVideos.forEach((v, idx) => {
           v.muted = true;
           allSoundBtns[idx].textContent = "Звук выкл";
           allSoundBtns[idx].classList.remove("is-active");
+          allStages[idx].classList.remove("is-playing-sound");
         });
       }
 
       function toggleReelSound(idx) {
-        const stage = reelsGrid.querySelector(`[data-stage="${idx}"]`);
+        const stage = allStages[idx];
         if (stage && stage.classList.contains("is-censored")) return;
         const vid = allVideos[idx];
         const willUnmute = vid.muted;
@@ -1459,6 +2070,7 @@
           vid.play().catch(() => {});
           allSoundBtns[idx].textContent = "Звук вкл";
           allSoundBtns[idx].classList.add("is-active");
+          stage.classList.add("is-playing-sound");
         }
       }
 
@@ -1469,7 +2081,7 @@
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           const idx = Number(btn.getAttribute("data-open-18"));
-          const stage = reelsGrid.querySelector(`[data-stage="${idx}"]`);
+          const stage = allStages[idx];
           if (stage) stage.classList.remove("is-censored");
           try { allVideos[idx].currentTime = 0; } catch (_) {}
           allVideos[idx].play().catch(() => {});
@@ -1480,11 +2092,14 @@
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           const idx = Number(btn.getAttribute("data-hide-18"));
-          const stage = reelsGrid.querySelector(`[data-stage="${idx}"]`);
+          const stage = allStages[idx];
           allVideos[idx].muted = true;
           allSoundBtns[idx].textContent = "Звук выкл";
           allSoundBtns[idx].classList.remove("is-active");
-          if (stage) stage.classList.add("is-censored");
+          if (stage) {
+            stage.classList.remove("is-playing-sound");
+            stage.classList.add("is-censored");
+          }
         });
       });
 
@@ -1505,7 +2120,7 @@
 
       function renderReelsTabs() {
         const tabs = R.tabs || [
-          { id: "regular", label: "Блоги и шоу" },
+          { id: "regular", label: "Блоги и эксперты" },
           { id: "med18", label: "Медицина 18+" }
         ];
         tabsWrap.innerHTML = tabs.map(t => {
@@ -1519,7 +2134,7 @@
       allVideos.forEach((v, idx) => {
         v.addEventListener("error", () => {
           const card = allCards[idx];
-          const stage = reelsGrid.querySelector(`[data-stage="${idx}"]`);
+          const stage = allStages[idx];
           const relPath = R.items[idx] ? R.items[idx].video : "";
           if (!isLocalFile) {
             card.dataset.missingRemoved = "1";
@@ -1552,29 +2167,69 @@
 
       applyReelsTab(activeTab);
 
+      // Стек инструментов + Нейросети и ИИ (ровными сбалансированными рядами по 4 в ряд)
       const toolsStrip = document.getElementById("tools-strip");
-      if (Array.isArray(D.toolsStack) && D.toolsStack.length) {
-        toolsStrip.innerHTML =
-          `<span class="tools-strip-label">${tp(D.toolsStackLabel || "Инструменты:")}</span>` +
-          D.toolsStack.map(t => `<span class="tool-pill">${tp(t)}</span>`).join("");
+      const hasTools = Array.isArray(D.toolsStack) && D.toolsStack.length > 0;
+      const hasAi = Array.isArray(D.aiStack) && D.aiStack.length > 0;
+      if (hasTools || hasAi) {
+        let stackHtml = "";
+        if (hasTools) {
+          stackHtml += `
+            <div class="stack-group">
+              <div class="tools-strip-label">${tp(D.toolsStackLabel || "Инструменты")}</div>
+              <div class="stack-grid">
+                ${D.toolsStack.map(t => `<span class="tool-pill">${tp(t)}</span>`).join("")}
+              </div>
+            </div>
+          `;
+        }
+        if (hasAi) {
+          stackHtml += `
+            <div class="stack-group">
+              <div class="tools-strip-label">${tp(D.aiStackLabel || "Нейросети и ИИ")}</div>
+              <div class="stack-grid">
+                ${D.aiStack.map(a => `<span class="tool-pill tool-pill--ai">${tp(a)}</span>`).join("")}
+              </div>
+            </div>
+          `;
+        }
+        toolsStrip.innerHTML = stackHtml;
       } else {
         toolsStrip.parentElement.parentElement.style.display = "none";
+      }
+
+      // Стоп-лист ниш
+      const stopWrap = document.getElementById("stoplist-wrap");
+      const stopMount = document.getElementById("stoplist-mount");
+      if (D.stopListSection && Array.isArray(D.stopListSection.items) && D.stopListSection.items.length) {
+        const S = D.stopListSection;
+        stopWrap.style.display = "block";
+        stopMount.innerHTML = `
+          <div>
+            ${S.label ? `<div class="stoplist-eyebrow">${tp(S.label)}</div>` : ""}
+            <h3>${tp(S.title)}</h3>
+            <p>${tp(S.text)}</p>
+          </div>
+          <div class="stoplist-pills">
+            ${S.items.map(it => `<span class="stop-pill">${tp(it)}</span>`).join("")}
+          </div>
+        `;
       }
 
       document.getElementById("cta-title").textContent = tp(D.contact.title);
       document.getElementById("cta-subtitle").textContent = tp(D.contact.subtitle);
       const ctaBtn = document.getElementById("cta-btn");
-      ctaBtn.href = makeTgLink("Привет, Настя! Хочу обсудить задачу: ");
+      ctaBtn.href = makeTgLink(defaultDraft);
       ctaBtn.textContent = tp(D.contact.buttonText);
 
-      document.getElementById("cta-box-title").textContent = tp(D.contact.boxTitle || "Как строится работа");
+      document.getElementById("cta-box-title").textContent = tp(D.contact.boxTitle || "Что удобно прислать в первом сообщении");
       document.getElementById("cta-list").innerHTML = D.contact.checklist.map(c => `<li>${tp(c)}</li>`).join("");
 
       const quickMount = document.getElementById("quick-topics-mount");
       if (quickMount && Array.isArray(D.quickTopics) && D.quickTopics.length) {
         quickMount.innerHTML = `
           <div class="quick-topics-wrap">
-            <div class="quick-topics-label">${tp("Или выберите тему, чтобы открыть диалог с готовым сообщением:")}</div>
+            <div class="quick-topics-label">${tp("Или выберите тему, чтобы открыть диалог с готовым шаблоном:")}</div>
             <div class="quick-topics-list">
               ${D.quickTopics.map(item => `
                 <a class="quick-topic-chip" target="_blank" rel="noopener" href="${makeTgLink(item.message)}">${tp(item.label)}</a>
@@ -1589,6 +2244,7 @@
       footerTg.href = D.telegramUrl;
       footerTg.textContent = "Telegram: " + D.telegramHandle;
 
+      // Лайтбокс
       const lb = document.getElementById("img-lightbox");
       const lbImg = document.getElementById("img-lightbox-target");
       document.addEventListener("click", function (e) {
@@ -1612,6 +2268,241 @@
           document.body.style.overflow = "";
         }
       });
+
+      /* =====================================================
+         INTERACTION & CONVERSION ENGINE
+         ===================================================== */
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      // 1. Круговой портал Свет / Ночь (View Transitions API)
+      const modeBtn = document.getElementById("mode-switch");
+      modeBtn.addEventListener("click", (e) => {
+        const html = document.documentElement;
+        const next = html.getAttribute("data-mode") === "dark" ? "light" : "dark";
+        const apply = () => {
+          html.setAttribute("data-mode", next);
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "dark" ? "#0B0B0E" : "#F6F4EE");
+        };
+        if (!document.startViewTransition || prefersReduced) {
+          apply();
+          return;
+        }
+        const x = e.clientX || window.innerWidth - 40;
+        const y = e.clientY || 35;
+        const endRadius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const vt = document.startViewTransition(apply);
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+            { duration: 560, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        }).catch(() => {});
+      });
+
+      // 2. Scroll Reveal + Слот-скрэмбл цифр KPI YouTube
+      function scrambleElement(el) {
+        const target = el.getAttribute("data-scramble") || el.textContent;
+        const glyphs = "0123456789+%×";
+        let frame = 0;
+        const total = 22;
+        const timer = setInterval(() => {
+          frame++;
+          if (frame >= total) {
+            el.textContent = target;
+            clearInterval(timer);
+            return;
+          }
+          const revealCount = Math.floor((frame / total) * target.length);
+          let out = "";
+          for (let i = 0; i < target.length; i++) {
+            const ch = target[i];
+            if (i < revealCount || ch === " " || ch === "\u00A0" || /[а-яА-Яa-zA-Z.,–·]/.test(ch)) {
+              out += ch;
+            } else {
+              out += glyphs[Math.floor(Math.random() * glyphs.length)];
+            }
+          }
+          el.textContent = out;
+        }, 28);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const revealIO = new IntersectionObserver((entries, obs) => {
+          entries.forEach(ent => {
+            if (ent.isIntersecting) {
+              ent.target.classList.add("is-visible");
+              obs.unobserve(ent.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll(".reveal-up").forEach(el => revealIO.observe(el));
+
+        const kpiIO = new IntersectionObserver((entries, obs) => {
+          entries.forEach(ent => {
+            if (ent.isIntersecting) {
+              if (!prefersReduced) scrambleElement(ent.target);
+              obs.unobserve(ent.target);
+            }
+          });
+        }, { threshold: 0.5 });
+        document.querySelectorAll("[data-scramble]").forEach(el => kpiIO.observe(el));
+      } else {
+        document.querySelectorAll(".reveal-up").forEach(el => el.classList.add("is-visible"));
+      }
+
+      // 3. Плавающий док-конструктор заявки
+      const dock = document.getElementById("lead-dock");
+      const dockSend = document.getElementById("dock-send");
+      const dockChips = Array.from(document.querySelectorAll("[data-pick]"));
+      const picked = new Set();
+      let dockDismissed = false;
+      let contactInView = false;
+
+      function syncDockLink() {
+        const arr = Array.from(picked);
+        if (arr.length === 0) {
+          dockSend.textContent = "Написать в TG ↗";
+          dockSend.href = makeTgLink(defaultDraft);
+        } else {
+          const shortLabel = arr.length === 1 ? "Обсудить: " + arr[0].split(" ")[0] + " ↗" : `Обсудить (${arr.length}) в TG ↗`;
+          dockSend.textContent = shortLabel;
+          dockSend.href = makeTgLink(`Анастасия, добрый день\u0021 Интересует: ${arr.join(", ")}. Ниша, объём и сроки: `);
+        }
+      }
+      syncDockLink();
+
+      dockChips.forEach(chip => {
+        chip.addEventListener("click", () => {
+          const val = chip.getAttribute("data-pick");
+          if (picked.has(val)) {
+            picked.delete(val);
+            chip.classList.remove("is-picked");
+          } else {
+            picked.add(val);
+            chip.classList.add("is-picked");
+          }
+          syncDockLink();
+        });
+      });
+
+      document.getElementById("dock-close").addEventListener("click", () => {
+        dockDismissed = true;
+        dock.classList.remove("is-shown");
+      });
+
+      const contactSec = document.getElementById("contact");
+      if ("IntersectionObserver" in window && contactSec) {
+        const contactIO = new IntersectionObserver((entries) => {
+          contactInView = entries[0].isIntersecting;
+          updateDockVisibility();
+        }, { threshold: 0.15 });
+        contactIO.observe(contactSec);
+      }
+
+      function updateDockVisibility() {
+        if (dockDismissed) return;
+        const show = window.scrollY > 340 && !contactInView;
+        dock.classList.toggle("is-shown", show);
+      }
+
+      // 4. Инерционная бегущая строка + полоса прогресса чтения
+      const progressEl = document.getElementById("scroll-progress");
+      let ribbonOffset = 0;
+      let lastScrollY = window.scrollY;
+      let scrollVelocity = 0;
+      let scrollDir = 1;
+
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        const delta = y - lastScrollY;
+        lastScrollY = y;
+        scrollVelocity = Math.min(Math.max(delta * 0.35, -18), 18);
+        if (Math.abs(delta) > 1) scrollDir = delta > 0 ? 1 : -1;
+
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progressEl.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll))})`;
+        updateDockVisibility();
+      }, { passive: true });
+
+      // 5. Умный курсор, фоновая аура, магнитные кнопки и 3D-наклон
+      const pill = document.getElementById("cursor-pill");
+      const orb = document.getElementById("ambient-orb");
+      let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 3;
+      let pillX = mouseX, pillY = mouseY;
+      let orbX = mouseX, orbY = mouseY;
+
+      if (finePointer && !prefersReduced) {
+        window.addEventListener("mousemove", (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+
+          const hoverTarget = e.target.closest("[data-cursor]");
+          if (hoverTarget) {
+            let label = hoverTarget.getAttribute("data-cursor");
+            if (hoverTarget.classList.contains("reel-stage") && hoverTarget.classList.contains("is-censored")) {
+              label = "СНЯТЬ БЛЮР 18+";
+            }
+            pill.textContent = label;
+            pill.classList.add("is-active");
+            pill.classList.toggle("is-accent", hoverTarget.getAttribute("data-cursor-accent") === "1");
+          } else {
+            pill.classList.remove("is-active");
+          }
+        }, { passive: true });
+
+        document.querySelectorAll("[data-magnetic]").forEach(btn => {
+          btn.addEventListener("mousemove", (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          btn.addEventListener("mouseleave", () => {
+            btn.style.transform = "";
+          });
+        });
+
+        document.querySelectorAll("[data-tilt]").forEach(card => {
+          card.addEventListener("mousemove", (e) => {
+            const r = card.getBoundingClientRect();
+            const px = e.clientX - r.left;
+            const py = e.clientY - r.top;
+            card.style.setProperty("--mx", px + "px");
+            card.style.setProperty("--my", py + "px");
+            const rx = ((py / r.height) - 0.5) * -6;
+            const ry = ((px / r.width) - 0.5) * 6;
+            card.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+          });
+        });
+      }
+
+      function rafLoop() {
+        if (!prefersReduced) {
+          const singleWidth = kineticTrack.scrollWidth / 3 || 1000;
+          scrollVelocity *= 0.9;
+          ribbonOffset -= (0.65 * scrollDir) + Math.abs(scrollVelocity) * 0.55 * scrollDir;
+          if (ribbonOffset <= -singleWidth) ribbonOffset += singleWidth;
+          if (ribbonOffset > 0) ribbonOffset -= singleWidth;
+          const skew = Math.max(-8, Math.min(8, -scrollVelocity * 0.45));
+          kineticTrack.style.transform = `translate3d(${ribbonOffset.toFixed(1)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
+
+          if (finePointer) {
+            pillX += (mouseX + 18 - pillX) * 0.22;
+            pillY += (mouseY + 20 - pillY) * 0.22;
+            pill.style.transform = `translate3d(${pillX.toFixed(1)}px, ${pillY.toFixed(1)}px, 0)`;
+
+            orbX += (mouseX - orbX) * 0.05;
+            orbY += (mouseY - orbY) * 0.05;
+            orb.style.transform = `translate3d(${(orbX - 260).toFixed(1)}px, ${(orbY - 260).toFixed(1)}px, 0)`;
+          }
+        }
+        requestAnimationFrame(rafLoop);
+      }
+      requestAnimationFrame(rafLoop);
     })();
   </script>
 </body>
