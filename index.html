@@ -1615,6 +1615,9 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* perf-fix-cls: резерв места под контент, который вставляет JS */
+    .kinetic-ribbon-wrap { box-sizing: border-box; height: 48px; }
+    .kinetic-item { line-height: 20px; }
   </style>
 </head>
 <body>
@@ -1638,7 +1641,7 @@
       </nav>
       <div class="topbar-actions">
         <button type="button" class="mode-switch" id="mode-switch" title="Переключить атмосферу Свет / Ночь" aria-label="Переключить тему">◐</button>
-        <a id="header-cta" class="btn btn-primary" data-magnetic data-cursor="В TELEGRAM ↗" data-cursor-accent="1" target="_blank" rel="noopener noreferrer"></a>
+        <a id="header-cta" class="btn btn-primary" data-magnetic data-cursor="В TELEGRAM ↗" data-cursor-accent="1" target="_blank" rel="noopener noreferrer">Написать в&nbsp;Telegram</a>
       </div>
     </div>
   </header>
@@ -1886,7 +1889,7 @@
       document.getElementById("services-strip").innerHTML = D.hero.services.map(s => `
         <a class="service-card" data-tilt data-cursor="СМОТРЕТЬ ↓" href="${s.target || '#contact'}">
           <span class="service-num">${tp(s.num)}</span>
-          <h3>${tp(s.title)}</h3>
+          <h3 aria-level="2">${tp(s.title)}</h3>
           <p>${tp(s.desc)}</p>
           <span class="service-more">${tp(s.more || "Подробнее ↓")}</span>
         </a>
@@ -2019,7 +2022,7 @@
       document.getElementById("yt-proof-title").textContent = tp(Y.proofTitle || "");
       document.getElementById("yt-proof-grid").innerHTML = Y.proofCards.map(c => `
         <div class="yt-proof-card">
-          <h4>${tp(c.title)}</h4>
+          <h4 aria-level="3">${tp(c.title)}</h4>
           <p>${tp(c.text)}</p>
         </div>
       `).join("");
