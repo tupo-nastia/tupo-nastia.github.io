@@ -1269,32 +1269,51 @@
       position: relative;
     }
     .quick-topics-wrap {
-      margin-top: 20px;
+      margin-top: 22px;
+      width: 100%;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
       position: relative;
     }
-    .quick-topics-label { font-size: 13px; color: var(--muted); }
-    .quick-topics-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-topics-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .quick-topics-list {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
     .quick-topic-chip {
-      display: inline-flex;
+      grid-column: span 2;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
+      justify-content: center;
+      text-align: center;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 12px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text);
       background: var(--bg);
       border: 1px solid var(--line);
-      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--spring);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--spring), box-shadow 0.2s ease;
+    }
+    .quick-topic-chip:nth-child(4),
+    .quick-topic-chip:nth-child(5) {
+      grid-column: span 3;
     }
     .quick-topic-chip:hover {
       border-color: var(--accent);
       color: var(--accent);
       transform: translateY(-2px);
+      box-shadow: 0 8px 18px -10px var(--accent-glow);
     }
     .cta-right-card {
       position: relative;
@@ -1542,6 +1561,10 @@
       .reel-eye-circle { width: 44px; height: 44px; }
       .reel-18-caption { font-size: 11px; }
       .stoplist-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quick-topics-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quick-topic-chip,
+      .quick-topic-chip:nth-child(4) { grid-column: span 1; }
+      .quick-topic-chip:nth-child(5) { grid-column: 1 / -1; }
       .lead-dock {
         border-radius: 20px;
         padding: 10px;
@@ -1765,9 +1788,7 @@
       function tp(str) {
         if (typeof str !== "string" || !str) return str || "";
         let s = str;
-        // Автозамена длинных тире, чтобы нигде не всплывали
         s = s.replace(/\s*—\s*/g, " · ");
-        // Склейка предлогов, союзов и частых связок («больше 5 лет», «ко мне»)
         const prepRe = /(^|[\s(\u00AB«„"'\u00A0])(в|во|на|и|а|но|да|к|ко|с|со|у|о|об|обо|от|до|из|за|по|не|ни|же|ли|бы|то|что|как|для|при|про|без|над|под|или|ещё|еще|уже|все|всё|больше|более|около|почти)\s+/gi;
         s = s.replace(prepRe, "$1$2\u00A0");
         s = s.replace(prepRe, "$1$2\u00A0");
@@ -1814,7 +1835,6 @@
 
       document.getElementById("hero-badge").textContent = tp(D.hero.badge);
 
-      // Кинетическое раскрытие заголовка по словам (сохраняет неразрывные пробелы \u00A0 внутри связок)
       const heroTitleEl = document.getElementById("hero-title");
       const formattedTitle = tp(D.hero.title);
       heroTitleEl.innerHTML = formattedTitle.split(" ").map((word, i) =>
@@ -1846,7 +1866,6 @@
         `;
       }
 
-      // Бегущая кинетическая лента (без фразы про отдельную задачу)
       const ribbonWords = [
         "УПАКОВКА YOUTUBE",
         "ВЫСОКИЙ CTR ОБЛОЖЕК",
@@ -2167,7 +2186,6 @@
 
       applyReelsTab(activeTab);
 
-      // Стек инструментов + Нейросети и ИИ (ровными сбалансированными рядами по 4 в ряд)
       const toolsStrip = document.getElementById("tools-strip");
       const hasTools = Array.isArray(D.toolsStack) && D.toolsStack.length > 0;
       const hasAi = Array.isArray(D.aiStack) && D.aiStack.length > 0;
@@ -2198,7 +2216,6 @@
         toolsStrip.parentElement.parentElement.style.display = "none";
       }
 
-      // Стоп-лист ниш
       const stopWrap = document.getElementById("stoplist-wrap");
       const stopMount = document.getElementById("stoplist-mount");
       if (D.stopListSection && Array.isArray(D.stopListSection.items) && D.stopListSection.items.length) {
@@ -2229,7 +2246,7 @@
       if (quickMount && Array.isArray(D.quickTopics) && D.quickTopics.length) {
         quickMount.innerHTML = `
           <div class="quick-topics-wrap">
-            <div class="quick-topics-label">${tp("Или выберите тему, чтобы открыть диалог с готовым шаблоном:")}</div>
+            <div class="quick-topics-label">${tp("Готовые шаблоны для диалога")}</div>
             <div class="quick-topics-list">
               ${D.quickTopics.map(item => `
                 <a class="quick-topic-chip" target="_blank" rel="noopener" href="${makeTgLink(item.message)}">${tp(item.label)}</a>
@@ -2244,7 +2261,6 @@
       footerTg.href = D.telegramUrl;
       footerTg.textContent = "Telegram: " + D.telegramHandle;
 
-      // Лайтбокс
       const lb = document.getElementById("img-lightbox");
       const lbImg = document.getElementById("img-lightbox-target");
       document.addEventListener("click", function (e) {
@@ -2269,13 +2285,9 @@
         }
       });
 
-      /* =====================================================
-         INTERACTION & CONVERSION ENGINE
-         ===================================================== */
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-      // 1. Круговой портал Свет / Ночь (View Transitions API)
       const modeBtn = document.getElementById("mode-switch");
       modeBtn.addEventListener("click", (e) => {
         const html = document.documentElement;
@@ -2300,7 +2312,6 @@
         }).catch(() => {});
       });
 
-      // 2. Scroll Reveal + Слот-скрэмбл цифр KPI YouTube
       function scrambleElement(el) {
         const target = el.getAttribute("data-scramble") || el.textContent;
         const glyphs = "0123456789+%×";
@@ -2351,7 +2362,6 @@
         document.querySelectorAll(".reveal-up").forEach(el => el.classList.add("is-visible"));
       }
 
-      // 3. Плавающий док-конструктор заявки
       const dock = document.getElementById("lead-dock");
       const dockSend = document.getElementById("dock-send");
       const dockChips = Array.from(document.querySelectorAll("[data-pick]"));
@@ -2406,7 +2416,6 @@
         dock.classList.toggle("is-shown", show);
       }
 
-      // 4. Инерционная бегущая строка + полоса прогресса чтения
       const progressEl = document.getElementById("scroll-progress");
       let ribbonOffset = 0;
       let lastScrollY = window.scrollY;
@@ -2425,7 +2434,6 @@
         updateDockVisibility();
       }, { passive: true });
 
-      // 5. Умный курсор, фоновая аура, магнитные кнопки и 3D-наклон
       const pill = document.getElementById("cursor-pill");
       const orb = document.getElementById("ambient-orb");
       let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 3;
