@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com file:; font-src 'self' https://fonts.gstatic.com data: file:; img-src 'self' data: blob: file:; media-src 'self' blob: file:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="preload" as="image" href="media/site-gkbe.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="media/bot-lucy.jpg" />
   <title>Анастасия Титенок · YouTube, сайты, Telegram-боты и монтаж</title>
   <meta name="description" content="Портфолио Анастасии Титенок: упаковка YouTube-каналов, разработка сайтов, Telegram-ботов и монтаж Shorts и Reels." />
   <meta name="theme-color" content="#F6F4EE" />
@@ -1610,7 +1614,7 @@
       </nav>
       <div class="topbar-actions">
         <button type="button" class="mode-switch" id="mode-switch" title="Переключить атмосферу Свет / Ночь" aria-label="Переключить тему">◐</button>
-        <a id="header-cta" class="btn btn-primary" data-magnetic data-cursor="В TELEGRAM ↗" data-cursor-accent="1" target="_blank" rel="noopener"></a>
+        <a id="header-cta" class="btn btn-primary" data-magnetic data-cursor="В TELEGRAM ↗" data-cursor-accent="1" target="_blank" rel="noopener noreferrer"></a>
       </div>
     </div>
   </header>
@@ -1622,7 +1626,7 @@
         <h1 id="hero-title"></h1>
         <p class="hero-sub" id="hero-subtitle"></p>
         <div class="hero-actions">
-          <a id="hero-primary-btn" class="btn btn-primary" data-magnetic data-cursor="ОБСУДИТЬ ↗" data-cursor-accent="1" target="_blank" rel="noopener"></a>
+          <a id="hero-primary-btn" class="btn btn-primary" data-magnetic data-cursor="ОБСУДИТЬ ↗" data-cursor-accent="1" target="_blank" rel="noopener noreferrer"></a>
           <a href="#youtube" id="hero-secondary-btn" class="btn btn-outline" data-magnetic data-cursor="СМОТРЕТЬ КЕЙСЫ ↓"></a>
         </div>
         <div class="services-strip" id="services-strip"></div>
@@ -1646,7 +1650,7 @@
                 <div class="yt-channel-sub" id="yt-channel-ex"></div>
               </div>
             </div>
-            <a id="yt-channel-btn" class="yt-btn" data-magnetic data-cursor="ОТКРЫТЬ КАНАЛ ↗" target="_blank" rel="noopener"></a>
+            <a id="yt-channel-btn" class="yt-btn" data-magnetic data-cursor="ОТКРЫТЬ КАНАЛ ↗" target="_blank" rel="noopener noreferrer"></a>
           </div>
 
           <div class="yt-badge" id="yt-badge"></div>
@@ -1665,7 +1669,7 @@
 
           <div class="yt-actions-row">
             <div class="yt-actions-note" id="yt-cta-note"></div>
-            <a id="yt-order-btn" class="yt-btn" data-magnetic data-cursor="ХОЧУ УПАКОВКУ ↗" target="_blank" rel="noopener"></a>
+            <a id="yt-order-btn" class="yt-btn" data-magnetic data-cursor="ХОЧУ УПАКОВКУ ↗" target="_blank" rel="noopener noreferrer"></a>
           </div>
 
           <details class="yt-details">
@@ -1717,7 +1721,7 @@
         </div>
         <div class="reels-toolbar">
           <div class="reels-tabs" id="reels-tabs" role="tablist"></div>
-          <a id="reels-order-btn" class="btn btn-soft" data-magnetic data-cursor="ЗАКАЗАТЬ МОНТАЖ ↗" data-cursor-accent="1" target="_blank" rel="noopener"></a>
+          <a id="reels-order-btn" class="btn btn-soft" data-magnetic data-cursor="ЗАКАЗАТЬ МОНТАЖ ↗" data-cursor-accent="1" target="_blank" rel="noopener noreferrer"></a>
         </div>
         <div class="reels-grid" id="reels-grid"></div>
       </div>
@@ -1741,7 +1745,7 @@
           <div>
             <h2 id="cta-title"></h2>
             <p id="cta-subtitle"></p>
-            <a id="cta-btn" class="btn btn-primary" data-magnetic data-cursor="ОТКРЫТЬ ДИАЛОГ ↗" data-cursor-accent="1" target="_blank" rel="noopener"></a>
+            <a id="cta-btn" class="btn btn-primary" data-magnetic data-cursor="ОТКРЫТЬ ДИАЛОГ ↗" data-cursor-accent="1" target="_blank" rel="noopener noreferrer"></a>
             <div id="quick-topics-mount"></div>
           </div>
           <div class="cta-right-card">
@@ -1751,7 +1755,7 @@
         </div>
         <div class="footer-copy">
           <span id="footer-copy"></span>
-          <a id="footer-tg" target="_blank" rel="noopener"></a>
+          <a id="footer-tg" target="_blank" rel="noopener noreferrer"></a>
         </div>
       </div>
     </section>
@@ -1766,7 +1770,7 @@
       <button type="button" class="dock-chip" data-pick="Telegram-бот">Бот</button>
       <button type="button" class="dock-chip" data-pick="Монтаж Reels/Shorts">Reels</button>
     </div>
-    <a id="dock-send" class="dock-send" target="_blank" rel="noopener">Написать в TG ↗</a>
+    <a id="dock-send" class="dock-send" target="_blank" rel="noopener noreferrer">Написать в TG ↗</a>
     <button type="button" class="dock-close" id="dock-close" aria-label="Скрыть панель">×</button>
   </aside>
 
@@ -1775,7 +1779,7 @@
     <img id="img-lightbox-target" src="" alt="" />
   </div>
 
-  <script src="content.js?v=202505"></script>
+  <script src="content.js?v=20250502"></script>
   <script>
     (function () {
       const D = window.SITE_DATA;
@@ -1862,7 +1866,7 @@
         extraMount.style.display = "flex";
         extraMount.innerHTML = `
           <span>${tp(D.hero.extraNote)}</span>
-          <a href="${makeTgLink(D.hero.extraDraft)}" target="_blank" rel="noopener">${tp(D.hero.extraLinkText || "напишите в личку →")}</a>
+          <a href="${makeTgLink(D.hero.extraDraft)}" target="_blank" rel="noopener noreferrer">${tp(D.hero.extraLinkText || "напишите в личку →")}</a>
         `;
       }
 
@@ -1881,7 +1885,7 @@
       function mountSmartMedia(slotId, basePath, label) {
         const slot = document.getElementById(slotId);
         if (!slot) return;
-        const exts = [".png", ".jpg", ".webp"];
+        const exts = [".jpg", ".webp", ".png"];
         let idx = 0;
         function tryImg() {
           if (idx >= exts.length) {
@@ -1899,6 +1903,7 @@
           }
           const img = new Image();
           img.alt = label;
+          img.decoding = "async";
           img.setAttribute("data-cursor", "ЛУПА +");
           img.onload = () => { slot.innerHTML = ""; slot.appendChild(img); };
           img.onerror = () => { idx++; tryImg(); };
@@ -1924,8 +1929,8 @@
                 ${(p.bullets || []).map(b => `<li>${tp(b)}</li>`).join("")}
               </ul>
               <div class="project-actions">
-                <a class="btn btn-primary" data-magnetic data-cursor="ОБСУДИТЬ ПРОЕКТ ↗" data-cursor-accent="1" href="${makeTgLink(p.orderDraft)}" target="_blank" rel="noopener">${tp(p.orderText)}</a>
-                <a class="btn btn-outline" data-magnetic data-cursor="ОТКРЫТЬ ЖИВЬЁМ ↗" href="${p.linkUrl}" target="_blank" rel="noopener">${tp(p.linkText)}</a>
+                <a class="btn btn-primary" data-magnetic data-cursor="ОБСУДИТЬ ПРОЕКТ ↗" data-cursor-accent="1" href="${makeTgLink(p.orderDraft)}" target="_blank" rel="noopener noreferrer">${tp(p.orderText)}</a>
+                <a class="btn btn-outline" data-magnetic data-cursor="ОТКРЫТЬ ЖИВЬЁМ ↗" href="${p.linkUrl}" target="_blank" rel="noopener noreferrer">${tp(p.linkText)}</a>
               </div>
             </div>
           </article>
@@ -1947,6 +1952,7 @@
       if (Y.avatarPath) {
         const av = new Image();
         av.alt = Y.channelName;
+        av.decoding = "async";
         av.onload = () => { avSlot.innerHTML = ""; avSlot.appendChild(av); };
         av.src = Y.avatarPath;
       }
@@ -1978,7 +1984,7 @@
       document.getElementById("thumbs-grid").innerHTML = Y.thumbs.map((t, idx) => `
         <figure class="thumb-item" data-tilt>
           <div class="thumb-frame" data-cursor="ЛУПА +">
-            <img src="${t.src}" alt="${t.caption || (Y.channelName + " · обложка " + (idx + 1))}" loading="lazy" />
+            <img src="${t.src}" alt="${t.caption || (Y.channelName + " · обложка " + (idx + 1))}" loading="lazy" decoding="async" />
           </div>
           ${t.caption ? `<figcaption class="thumb-cap">${tp(t.caption)}</figcaption>` : ""}
         </figure>
@@ -2051,7 +2057,7 @@
         return `
           <div class="reel-card" data-reel-card="${i}" data-cat="${cat}">
             <div class="reel-stage${sensClass}" data-stage="${i}" data-cursor="ЗВУК С 0:00">
-              <video src="${item.video}" autoplay loop muted playsinline preload="metadata" data-reel="${i}"></video>
+              <video data-src="${item.video}" loop muted playsinline preload="none" data-reel="${i}"></video>
               <button type="button" class="sound-btn" data-sound="${i}">Звук выкл</button>
               ${sensUi}
             </div>
@@ -2067,6 +2073,12 @@
       const allVideos = Array.from(reelsGrid.querySelectorAll("video"));
       const allSoundBtns = Array.from(reelsGrid.querySelectorAll(".sound-btn"));
       const allStages = Array.from(reelsGrid.querySelectorAll(".reel-stage"));
+      let reelsNear = !("IntersectionObserver" in window);
+      function ensureReelLoaded(vid) {
+        if (!vid || vid.dataset.loaded) return;
+        const s = vid.getAttribute("data-src");
+        if (s) { vid.preload = "metadata"; vid.src = s; vid.dataset.loaded = "1"; }
+      }
 
       function muteAllReels() {
         allVideos.forEach((v, idx) => {
@@ -2081,6 +2093,7 @@
         const stage = allStages[idx];
         if (stage && stage.classList.contains("is-censored")) return;
         const vid = allVideos[idx];
+        ensureReelLoaded(vid);
         const willUnmute = vid.muted;
         muteAllReels();
         if (willUnmute) {
@@ -2102,6 +2115,7 @@
           const idx = Number(btn.getAttribute("data-open-18"));
           const stage = allStages[idx];
           if (stage) stage.classList.remove("is-censored");
+          ensureReelLoaded(allVideos[idx]);
           try { allVideos[idx].currentTime = 0; } catch (_) {}
           allVideos[idx].play().catch(() => {});
         });
@@ -2129,7 +2143,7 @@
           const match = card.getAttribute("data-cat") === tabId && !card.dataset.missingRemoved;
           card.classList.toggle("is-hidden-tab", !match);
           if (match) {
-            allVideos[idx].play().catch(() => {});
+            if (reelsNear) { ensureReelLoaded(allVideos[idx]); allVideos[idx].play().catch(() => {}); }
           } else {
             allVideos[idx].pause();
           }
@@ -2168,12 +2182,23 @@
       });
 
       if ("IntersectionObserver" in window) {
+        const preloadIo = new IntersectionObserver((entries) => {
+          if (entries.some(e => e.isIntersecting)) {
+            reelsNear = true;
+            allCards.forEach((c, idx) => {
+              if (!c.classList.contains("is-hidden-tab")) ensureReelLoaded(allVideos[idx]);
+            });
+            preloadIo.disconnect();
+          }
+        }, { rootMargin: "650px 0px" });
+        preloadIo.observe(reelsGrid);
         const io = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             const v = entry.target;
             const card = v.closest(".reel-card");
             if (card && card.classList.contains("is-hidden-tab")) return;
             if (entry.isIntersecting) {
+              ensureReelLoaded(v);
               v.play().catch(() => {});
             } else {
               if (!v.muted) muteAllReels();
@@ -2249,7 +2274,7 @@
             <div class="quick-topics-label">${tp("Готовые шаблоны для диалога")}</div>
             <div class="quick-topics-list">
               ${D.quickTopics.map(item => `
-                <a class="quick-topic-chip" target="_blank" rel="noopener" href="${makeTgLink(item.message)}">${tp(item.label)}</a>
+                <a class="quick-topic-chip" target="_blank" rel="noopener noreferrer" href="${makeTgLink(item.message)}">${tp(item.label)}</a>
               `).join("")}
             </div>
           </div>
