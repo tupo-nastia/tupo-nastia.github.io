@@ -101,12 +101,12 @@ window.SITE_DATA = {
 
     thumbsTitle: "Примеры обложек канала",
     thumbs: [
-      { src: "media/yt-1.jpg", caption: "Выпуск с\u00A0дегустацией и\u00A0контрастной эмоцией" },
-      { src: "media/yt-2.jpg", caption: "Сравнение позиций: крупный план и\u00A0чистый фон" },
-      { src: "media/yt-3.jpg", caption: "Обзор доставки с\u00A0читаемым акцентом" },
-      { src: "media/yt-4.jpg", caption: "Тест продуктов: фокус на\u00A0реакции в\u00A0кадре" },
-      { src: "media/yt-5.jpg", caption: "Выездной выпуск с\u00A0динамичной композицией" },
-      { src: "media/yt-6.jpg", caption: "Рейтинг позиций: интрига без\u00A0перегруза текстом" }
+      { src: "media/yt-1.jpg" },
+      { src: "media/yt-2.jpg" },
+      { src: "media/yt-3.jpg" },
+      { src: "media/yt-4.jpg" },
+      { src: "media/yt-5.jpg" },
+      { src: "media/yt-6.jpg" }
     ],
 
     ctaNote: "Нужны обложки под выпуски или переупаковка канала?",

@@ -1562,6 +1562,24 @@
       .thumbs-grid { grid-template-columns: 1fr; }
       .yt-kpis { grid-template-columns: 1fr; }
       .brand-role { display: none; }
+      /* .reels-tabs-mobile-fix */
+      .reels-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .reels-tabs {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        border-radius: 16px;
+        padding: 5px;
+        gap: 4px;
+      }
+      .reels-tab-btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        border-radius: 12px;
+        padding: 10px 14px;
+      }
+      #reels-order-btn { width: 100%; justify-content: center; }
       .reel-eye-circle { width: 44px; height: 44px; }
       .reel-18-caption { font-size: 11px; }
       .stoplist-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1779,7 +1797,7 @@
     <img id="img-lightbox-target" src="" alt="" />
   </div>
 
-  <script src="content.js?v=20250502"></script>
+  <script src="content.js?v=20250504"></script>
   <script>
     (function () {
       const D = window.SITE_DATA;
@@ -1986,7 +2004,6 @@
           <div class="thumb-frame" data-cursor="ЛУПА +">
             <img src="${t.src}" alt="${t.caption || (Y.channelName + " · обложка " + (idx + 1))}" loading="lazy" decoding="async" />
           </div>
-          ${t.caption ? `<figcaption class="thumb-cap">${tp(t.caption)}</figcaption>` : ""}
         </figure>
       `).join("");
 
