@@ -54,7 +54,7 @@ window.SITE_DATA = {
     channelEx: "раньше канал назывался «Завали едальник»",
     channelUrl: "https://www.youtube.com/@zavaliedalnik",
     channelBtnText: "Открыть канал на YouTube ↗",
-    avatarPath: "media/yt-avatar.jpg",
+    avatarPath: "media/yt-avatar.webp",
 
     badge: "Ребрендинг и системная упаковка обложек",
     title: "Рост показов в\u00A04,7\u00A0раза и\u00A0просмотров в\u00A02,4\u00A0раза на\u00A0длинных выпусках",
@@ -101,12 +101,12 @@ window.SITE_DATA = {
 
     thumbsTitle: "Примеры обложек канала",
     thumbs: [
-      { src: "media/yt-1.jpg" },
-      { src: "media/yt-2.jpg" },
-      { src: "media/yt-3.jpg" },
-      { src: "media/yt-4.jpg" },
-      { src: "media/yt-5.jpg" },
-      { src: "media/yt-6.jpg" }
+      { src: "media/yt-1.webp" },
+      { src: "media/yt-2.webp" },
+      { src: "media/yt-3.webp" },
+      { src: "media/yt-4.webp" },
+      { src: "media/yt-5.webp" },
+      { src: "media/yt-6.webp" }
     ],
 
     ctaNote: "Нужны обложки под выпуски или переупаковка канала?",
